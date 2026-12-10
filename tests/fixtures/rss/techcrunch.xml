@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>TechCrunch Startups</title>
+    <link>https://techcrunch.com/category/startups/</link>
+    <description>Startup and technology news</description>
+    <item>
+      <title>NovaAI raises $12M Series A to expand its enterprise AI platform</title>
+      <link>https://techcrunch.com/2026/12/08/novaai-raises-12m-series-a/?utm_source=rss&amp;utm_medium=feed</link>
+      <pubDate>Mon, 08 Dec 2026 09:00:00 GMT</pubDate>
+      <description><![CDATA[
+        <p>NovaAI, a startup building an enterprise AI platform for customer support automation, has raised $12 million in Series A funding.</p>
+        <p>The round was led by Vertex Ventures, with participation from BrightPath Capital. The company plans to use the capital to expand its engineering team and open an office in Austin.</p>
+        <p>NovaAI was founded in 2023 and serves more than 40 enterprise customers, including several Fortune 500 companies.</p>
+      ]]></description>
+    </item>
+    <item>
+      <title>Helio Robotics appoints Mira Chen as chief technology officer</title>
+      <link>https://techcrunch.com/2026/12/09/helio-robotics-appoints-mira-chen-cto/</link>
+      <pubDate>Tue, 09 Dec 2026 14:15:00 GMT</pubDate>
+      <description><![CDATA[
+        <p>Helio Robotics, a warehouse automation startup, has appointed Mira Chen as its chief technology officer.</p>
+        <p>Chen previously served as vice president of engineering at Northstar Systems, where she led the robotics platform team.</p>
+        <p>She will oversee Helio's engineering organisation and product roadmap as the company scales its autonomous forklift fleet.</p>
+      ]]></description>
+    </item>
+    <item>
+      <title>Lattice Labs is hiring 25 engineers to build its developer platform</title>
+      <link>https://techcrunch.com/2026/12/09/lattice-labs-hiring-25-engineers/</link>
+      <pubDate>Tue, 09 Dec 2026 11:40:00 GMT</pubDate>
+      <description><![CDATA[
+        <p>Lattice Labs, a Series B developer tooling company, is hiring 25 engineers across platform, infrastructure and machine learning roles.</p>
+        <p>The company, which builds a developer platform for data pipelines, said the new roles will support its expansion into Europe.</p>
+        <p>Lattice Labs currently employs around 120 people and plans to fill the positions over the next two quarters.</p>
+      ]]></description>
+    </item>
+    <item>
+      <title>Our favourite coffee brewing gadgets of the year</title>
+      <link>https://techcrunch.com/2026/12/07/coffee-brewing-gadgets/</link>
+      <pubDate>Mon, 07 Dec 2026 08:00:00 GMT</pubDate>
+      <description><![CDATA[
+        <p>We tested espresso machines, pour-over kettles and grinders in search of the best cup of coffee.</p>
+        <p>This guide covers flavour, price and ease of cleaning for home baristas.</p>
+      ]]></description>
+    </item>
+  </channel>
+</rss>

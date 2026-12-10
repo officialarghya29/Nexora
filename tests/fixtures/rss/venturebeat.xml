@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>VentureBeat</title>
+    <link>https://venturebeat.com/</link>
+    <description>Enterprise technology news</description>
+    <item>
+      <title>NovaAI raises $12M in Series A to expand enterprise AI platform</title>
+      <link>https://venturebeat.com/business/novaai-series-a/?utm_campaign=vb-daily&amp;fbclid=tracking123</link>
+      <pubDate>Mon, 08 Dec 2026 11:30:00 GMT</pubDate>
+      <description><![CDATA[
+        <p>NovaAI, a startup building an enterprise AI platform for customer support automation, has raised $12 million in Series A funding.</p>
+        <p>The round was led by Vertex Ventures, with participation from BrightPath Capital. NovaAI plans to expand its engineering team and open an office in Austin.</p>
+        <p>The company was founded in 2023 and serves more than 40 enterprise customers.</p>
+      ]]></description>
+    </item>
+    <item>
+      <title>Brightline Analytics raises $40M Series B to scale data observability platform</title>
+      <link>https://venturebeat.com/business/brightline-analytics-series-b/</link>
+      <pubDate>Tue, 09 Dec 2026 13:00:00 GMT</pubDate>
+      <description><![CDATA[
+        <p>Brightline Analytics, a data observability startup, has raised $40 million in Series B funding.</p>
+        <p>The round was led by Meridian Growth Partners, with participation from Signal Peak Ventures.</p>
+        <p>Brightline plans to use the funding to double its sales team and expand into Asia. The company serves 200 customers and was founded in 2021.</p>
+      ]]></description>
+    </item>
+  </channel>
+</rss>

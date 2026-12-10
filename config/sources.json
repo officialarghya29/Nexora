@@ -1,0 +1,29 @@
+{
+  "sources": [
+    {
+      "name": "TechCrunch Startups",
+      "type": "rss",
+      "url": "https://techcrunch.com/category/startups/feed/",
+      "enabled": true,
+      "max_items": 12,
+      "fetch_full_text": true
+    },
+    {
+      "name": "The Verge",
+      "type": "rss",
+      "url": "https://www.theverge.com/rss/index.xml",
+      "enabled": true,
+      "max_items": 12,
+      "fetch_full_text": true
+    },
+    {
+      "name": "Tech.eu",
+      "type": "html",
+      "url": "https://tech.eu/",
+      "enabled": true,
+      "max_items": 6,
+      "list_selector": "a[href]",
+      "link_pattern": "tech\\.eu/20\\d{2}/\\d{2}/"
+    }
+  ]
+}

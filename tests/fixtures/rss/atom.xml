@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>PulseGrid News</title>
+  <link href="https://pulsegrid.example.com/"/>
+  <updated>2026-12-10T07:05:00Z</updated>
+  <id>urn:uuid:pulsegrid-feed</id>
+  <entry>
+    <title>PulseGrid closes $8M seed round to modernise grid software</title>
+    <link href="https://pulsegrid.example.com/2026/12/pulsegrid-seed-round"/>
+    <id>urn:uuid:pulsegrid-seed</id>
+    <updated>2026-12-10T07:00:00Z</updated>
+    <published>2026-12-10T07:00:00Z</published>
+    <summary type="html">
+      &lt;p&gt;PulseGrid, a climate tech startup building grid management software, has closed an $8 million seed round led by Arc Ventures.&lt;/p&gt;
+      &lt;p&gt;The company will use the funding to hire power systems engineers and expand its utility customer base.&lt;/p&gt;
+    </summary>
+    <content type="html">
+      &lt;p&gt;PulseGrid, a climate tech startup building grid management software, has closed an $8 million seed round led by Arc Ventures.&lt;/p&gt;
+      &lt;p&gt;The company will use the funding to hire power systems engineers and expand its utility customer base across North America.&lt;/p&gt;
+    </content>
+  </entry>
+</feed>

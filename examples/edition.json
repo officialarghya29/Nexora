@@ -1,0 +1,307 @@
+{
+  "edition_id": "9966c41fc7a147da914a34d003ace681",
+  "title": "Technology & Startup Intelligence — 2026-12-10",
+  "generated_at": "2026-12-10T07:59:49.932652+00:00",
+  "publication_date": "2026-12-10",
+  "introduction": "This edition covers 3 verified developments (1 fundraising, 1 talent & leadership moves, 1 startups hiring) drawn from 6 collected articles after merging 1 duplicate(s). Leading items: NovaAI raises $12M Series A to expand its enterprise AI platform · Helio Robotics appoints Mira Chen as chief technology officer · Lattice Labs is hiring 25 engineers for its developer platform.",
+  "closing": "Automated grounding confirmed 3 of 3 extracted stories end to end. Every published item links to the original reporting it was derived from; claims that could not be matched to source text remain explicitly marked for review rather than being presented as confirmed facts.",
+  "categories": {
+    "fundraising": [
+      {
+        "story_id": "5d2301c32e14aeebaee2",
+        "category": "fundraising",
+        "headline": "NovaAI raises $12M Series A to expand its enterprise AI platform",
+        "summary": "NovaAI raised $12 million in Series A funding led by Vertex Ventures, with participation from BrightPath Capital, to expand its engineering team and open an Austin office.",
+        "details": {
+          "company": "NovaAI",
+          "round": "Series A",
+          "amount": "$12M",
+          "investors": [
+            "Vertex Ventures",
+            "BrightPath Capital"
+          ]
+        },
+        "source_urls": [
+          "https://techcrunch.com/2026/12/08/novaai-raises-12m-series-a/?utm_source=rss&utm_medium=feed",
+          "https://venturebeat.com/business/novaai-series-a/?utm_campaign=vb-daily&fbclid=tracking123"
+        ],
+        "source_names": [
+          "TechCrunch Startups",
+          "VentureBeat"
+        ],
+        "verification_status": "verified",
+        "confidence": 1.0,
+        "needs_review": false,
+        "review_reason": null,
+        "amount_unverified": false,
+        "ranking": {
+          "score": 0.8283,
+          "breakdown": {
+            "recency": 0.652,
+            "relevance": 1.0,
+            "signal": 0.91,
+            "corroboration": 0.65,
+            "completeness": 0.903
+          },
+          "explanation": "score=0.828 from recency=0.65×0.25, relevance=1.00×0.25, signal=0.91×0.25, corroboration=0.65×0.15, completeness=0.90×0.10; verification=verified (×1.00)"
+        },
+        "claims": [
+          {
+            "claim": "Company: NovaAI",
+            "claim_type": "company",
+            "source_url": "https://techcrunch.com/2026/12/08/novaai-raises-12m-series-a/?utm_source=rss&utm_medium=feed",
+            "evidence": "NovaAI, a startup building an enterprise AI platform for customer support automation, has raised $12 million in Series A funding.",
+            "verification_status": "verified",
+            "confidence": 1.0,
+            "review_reason": null,
+            "corroborating_sources": 2,
+            "checked_at": "2026-12-10T07:59:49.932127Z"
+          },
+          {
+            "claim": "Funding round: Series A",
+            "claim_type": "funding_round",
+            "source_url": "https://techcrunch.com/2026/12/08/novaai-raises-12m-series-a/?utm_source=rss&utm_medium=feed",
+            "evidence": "NovaAI, a startup building an enterprise AI platform for customer support automation, has raised $12 million in Series A funding.",
+            "verification_status": "verified",
+            "confidence": 1.0,
+            "review_reason": null,
+            "corroborating_sources": 2,
+            "checked_at": "2026-12-10T07:59:49.932127Z"
+          },
+          {
+            "claim": "Funding amount: $12M",
+            "claim_type": "amount",
+            "source_url": "https://techcrunch.com/2026/12/08/novaai-raises-12m-series-a/?utm_source=rss&utm_medium=feed",
+            "evidence": "NovaAI, a startup building an enterprise AI platform for customer support automation, has raised $12 million in Series A funding.",
+            "verification_status": "verified",
+            "confidence": 1.0,
+            "review_reason": null,
+            "corroborating_sources": 2,
+            "checked_at": "2026-12-10T07:59:49.932127Z"
+          },
+          {
+            "claim": "Investor: Vertex Ventures",
+            "claim_type": "investor",
+            "source_url": "https://techcrunch.com/2026/12/08/novaai-raises-12m-series-a/?utm_source=rss&utm_medium=feed",
+            "evidence": "The round was led by Vertex Ventures, with participation from BrightPath Capital.",
+            "verification_status": "verified",
+            "confidence": 1.0,
+            "review_reason": null,
+            "corroborating_sources": 2,
+            "checked_at": "2026-12-10T07:59:49.932127Z"
+          },
+          {
+            "claim": "Investor: BrightPath Capital",
+            "claim_type": "investor",
+            "source_url": "https://techcrunch.com/2026/12/08/novaai-raises-12m-series-a/?utm_source=rss&utm_medium=feed",
+            "evidence": null,
+            "verification_status": "verified",
+            "confidence": 1.0,
+            "review_reason": null,
+            "corroborating_sources": 1,
+            "checked_at": "2026-12-10T07:59:49.932127Z"
+          }
+        ],
+        "published_at": "2026-12-08T11:30:00+00:00"
+      }
+    ],
+    "talent_leadership": [
+      {
+        "story_id": "0d99f9d01eb61b7f0c4c",
+        "category": "talent_leadership",
+        "headline": "Helio Robotics appoints Mira Chen as chief technology officer",
+        "summary": "Mira Chen joined Helio Robotics as chief technology officer after leading the robotics platform team at Northstar Systems.",
+        "details": {
+          "person": "Mira Chen",
+          "previous_role": "vice president of engineering at Northstar Systems",
+          "new_role": "chief technology officer"
+        },
+        "source_urls": [
+          "https://techcrunch.com/2026/12/09/helio-robotics-appoints-mira-chen-cto/"
+        ],
+        "source_names": [
+          "TechCrunch Startups"
+        ],
+        "verification_status": "verified",
+        "confidence": 1.0,
+        "needs_review": false,
+        "review_reason": null,
+        "amount_unverified": false,
+        "ranking": {
+          "score": 0.8024,
+          "breakdown": {
+            "recency": 0.843,
+            "relevance": 1.0,
+            "signal": 0.843,
+            "corroboration": 0.3,
+            "completeness": 0.859
+          },
+          "explanation": "score=0.802 from recency=0.84×0.25, relevance=1.00×0.25, signal=0.84×0.25, corroboration=0.30×0.15, completeness=0.86×0.10; verification=verified (×1.00)"
+        },
+        "claims": [
+          {
+            "claim": "Person: Mira Chen",
+            "claim_type": "person",
+            "source_url": "https://techcrunch.com/2026/12/09/helio-robotics-appoints-mira-chen-cto/",
+            "evidence": "Helio Robotics, a warehouse automation startup, has appointed Mira Chen as its chief technology officer.",
+            "verification_status": "verified",
+            "confidence": 1.0,
+            "review_reason": null,
+            "corroborating_sources": 1,
+            "checked_at": "2026-12-10T07:59:49.931669Z"
+          },
+          {
+            "claim": "Previous role: vice president of engineering at Northstar Systems",
+            "claim_type": "previous_role",
+            "source_url": "https://techcrunch.com/2026/12/09/helio-robotics-appoints-mira-chen-cto/",
+            "evidence": "Chen previously served as vice president of engineering at Northstar Systems, where she led the robotics platform team.",
+            "verification_status": "verified",
+            "confidence": 1.0,
+            "review_reason": null,
+            "corroborating_sources": 1,
+            "checked_at": "2026-12-10T07:59:49.931669Z"
+          },
+          {
+            "claim": "New role: chief technology officer",
+            "claim_type": "new_role",
+            "source_url": "https://techcrunch.com/2026/12/09/helio-robotics-appoints-mira-chen-cto/",
+            "evidence": "Helio Robotics, a warehouse automation startup, has appointed Mira Chen as its chief technology officer.",
+            "verification_status": "verified",
+            "confidence": 1.0,
+            "review_reason": null,
+            "corroborating_sources": 0,
+            "checked_at": "2026-12-10T07:59:49.931669Z"
+          }
+        ],
+        "published_at": "2026-12-09T14:15:00+00:00"
+      }
+    ],
+    "startups_hiring": [
+      {
+        "story_id": "d3da45ff07b40352f4d0",
+        "category": "startups_hiring",
+        "headline": "Lattice Labs is hiring 25 engineers for its developer platform",
+        "summary": "Lattice Labs is hiring 25 engineers across platform, infrastructure and machine learning roles to support its European expansion.",
+        "details": {
+          "company": "Lattice Labs",
+          "stage": "Series B",
+          "notable_roles": [
+            "platform engineer",
+            "infrastructure engineer",
+            "machine learning engineer"
+          ],
+          "apply_or_source_url": "https://techcrunch.com/2026/12/09/lattice-labs-hiring-25-engineers/"
+        },
+        "source_urls": [
+          "https://techcrunch.com/2026/12/09/lattice-labs-hiring-25-engineers/"
+        ],
+        "source_names": [
+          "TechCrunch Startups"
+        ],
+        "verification_status": "verified",
+        "confidence": 1.0,
+        "needs_review": false,
+        "review_reason": null,
+        "amount_unverified": false,
+        "ranking": {
+          "score": 0.792,
+          "breakdown": {
+            "recency": 0.822,
+            "relevance": 1.0,
+            "signal": 0.82,
+            "corroboration": 0.3,
+            "completeness": 0.865
+          },
+          "explanation": "score=0.792 from recency=0.82×0.25, relevance=1.00×0.25, signal=0.82×0.25, corroboration=0.30×0.15, completeness=0.86×0.10; verification=verified (×1.00)"
+        },
+        "claims": [
+          {
+            "claim": "Company: Lattice Labs",
+            "claim_type": "company",
+            "source_url": "https://techcrunch.com/2026/12/09/lattice-labs-hiring-25-engineers/",
+            "evidence": "Lattice Labs, a Series B developer tooling company, is hiring 25 engineers across platform, infrastructure and machine learning roles.",
+            "verification_status": "verified",
+            "confidence": 1.0,
+            "review_reason": null,
+            "corroborating_sources": 1,
+            "checked_at": "2026-12-10T07:59:49.931892Z"
+          },
+          {
+            "claim": "Company stage: Series B",
+            "claim_type": "employment_stage",
+            "source_url": "https://techcrunch.com/2026/12/09/lattice-labs-hiring-25-engineers/",
+            "evidence": "Lattice Labs, a Series B developer tooling company, is hiring 25 engineers across platform, infrastructure and machine learning roles.",
+            "verification_status": "verified",
+            "confidence": 1.0,
+            "review_reason": null,
+            "corroborating_sources": 1,
+            "checked_at": "2026-12-10T07:59:49.931892Z"
+          },
+          {
+            "claim": "Hiring role: platform engineer",
+            "claim_type": "hiring_position",
+            "source_url": "https://techcrunch.com/2026/12/09/lattice-labs-hiring-25-engineers/",
+            "evidence": "Lattice Labs, a Series B developer tooling company, is hiring 25 engineers across platform, infrastructure and machine learning roles.",
+            "verification_status": "verified",
+            "confidence": 1.0,
+            "review_reason": null,
+            "corroborating_sources": 1,
+            "checked_at": "2026-12-10T07:59:49.931892Z"
+          },
+          {
+            "claim": "Hiring role: infrastructure engineer",
+            "claim_type": "hiring_position",
+            "source_url": "https://techcrunch.com/2026/12/09/lattice-labs-hiring-25-engineers/",
+            "evidence": "Lattice Labs, a Series B developer tooling company, is hiring 25 engineers across platform, infrastructure and machine learning roles.",
+            "verification_status": "verified",
+            "confidence": 1.0,
+            "review_reason": null,
+            "corroborating_sources": 1,
+            "checked_at": "2026-12-10T07:59:49.931892Z"
+          },
+          {
+            "claim": "Hiring role: machine learning engineer",
+            "claim_type": "hiring_position",
+            "source_url": "https://techcrunch.com/2026/12/09/lattice-labs-hiring-25-engineers/",
+            "evidence": "Lattice Labs, a Series B developer tooling company, is hiring 25 engineers across platform, infrastructure and machine learning roles.",
+            "verification_status": "verified",
+            "confidence": 1.0,
+            "review_reason": null,
+            "corroborating_sources": 1,
+            "checked_at": "2026-12-10T07:59:49.931892Z"
+          }
+        ],
+        "published_at": "2026-12-09T11:40:00+00:00"
+      }
+    ]
+  },
+  "total_stories": 3,
+  "source_count": 2,
+  "generation_statistics": {
+    "items_fetched": 6,
+    "items_parsed": 6,
+    "items_rejected": 0,
+    "duplicates_merged": 1,
+    "unique_clusters": 5,
+    "llm_requests": 5,
+    "llm_failures": 0,
+    "stories_extracted": 3,
+    "stories_verified": 3,
+    "stories_partially_verified": 0,
+    "stories_unverified": 0,
+    "stories_conflicting": 0,
+    "stories_flagged_for_review": 0,
+    "stories_filtered": 0,
+    "items_published": 3,
+    "duration_seconds": 0.019,
+    "llm_tokens_input": null,
+    "llm_tokens_output": null,
+    "llm_tokens_total": null,
+    "llm_cost_estimate": null,
+    "llm_usage_available": false,
+    "retries": 0,
+    "per_source": {},
+    "stage_failures": [],
+    "errors": []
+  }
+}

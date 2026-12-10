@@ -1,0 +1,179 @@
+"""Category-specific structured extraction contracts.
+
+The LLM is force-shaped into one of four categories. Nullable fields encode
+"not stated in the source" and must never be filled by invention.
+"""
+
+from __future__ import annotations
+
+from enum import StrEnum
+from typing import Annotated, Literal, Union
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+
+from app.models.article import validate_http_url
+from app.models.verification import VerificationStatus
+
+
+class Category(StrEnum):
+    FUNDRAISING = "fundraising"
+    TALENT_LEADERSHIP = "talent_leadership"
+    STARTUPS_HIRING = "startups_hiring"
+    COMPANY_SPOTLIGHT = "company_spotlight"
+
+
+CATEGORY_TITLES: dict[Category, str] = {
+    Category.FUNDRAISING: "Fundraising",
+    Category.TALENT_LEADERSHIP: "Talent & Leadership Moves",
+    Category.STARTUPS_HIRING: "Startups Hiring",
+    Category.COMPANY_SPOTLIGHT: "Company Spotlight",
+}
+
+
+class RelevanceVerdict(StrEnum):
+    RELEVANT = "relevant"
+    IRRELEVANT = "irrelevant"
+
+
+class ExtractedStoryBase(BaseModel):
+    """Fields shared by every extracted story."""
+
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+
+    headline: str = Field(min_length=3)
+    summary: str = Field(min_length=1)
+    source_urls: list[str] = Field(min_length=1)
+    verification_status: VerificationStatus = VerificationStatus.UNVERIFIED
+    confidence: float = Field(default=0.0, ge=0.0, le=1.0)
+    needs_review: bool = True
+    review_reason: str | None = None
+
+    @field_validator("source_urls")
+    @classmethod
+    def _valid_source_urls(cls, value: list[str]) -> list[str]:
+        cleaned: list[str] = []
+        for url in value:
+            url = validate_http_url(url)
+            if url not in cleaned:
+                cleaned.append(url)
+        if not cleaned:
+            raise ValueError("at least one source URL is required")
+        return cleaned
+
+
+class FundraisingStory(ExtractedStoryBase):
+    category: Literal["fundraising"]
+    company: str = Field(min_length=1)
+    round: str | None = None
+    amount: str | None = None
+    investors: list[str] = Field(default_factory=list)
+
+    @field_validator("round", "amount", mode="before")
+    @classmethod
+    def _blank_to_none(cls, value):
+        if isinstance(value, str) and not value.strip():
+            return None
+        return value
+
+    @field_validator("investors")
+    @classmethod
+    def _clean_investors(cls, value: list[str]) -> list[str]:
+        cleaned: list[str] = []
+        for investor in value:
+            investor = investor.strip()
+            if investor and investor.lower() not in {"n/a", "unknown", "none"} and investor not in cleaned:
+                cleaned.append(investor)
+        return cleaned
+
+
+class TalentLeadershipStory(ExtractedStoryBase):
+    category: Literal["talent_leadership"]
+    person: str = Field(min_length=1)
+    previous_role: str | None = None
+    new_role: str | None = None
+
+    @field_validator("previous_role", "new_role", mode="before")
+    @classmethod
+    def _blank_to_none(cls, value):
+        if isinstance(value, str) and not value.strip():
+            return None
+        return value
+
+
+class StartupsHiringStory(ExtractedStoryBase):
+    category: Literal["startups_hiring"]
+    company: str = Field(min_length=1)
+    stage: str | None = None
+    notable_roles: list[str] = Field(default_factory=list)
+    apply_or_source_url: str | None = None
+
+    @field_validator("stage", mode="before")
+    @classmethod
+    def _blank_to_none(cls, value):
+        if isinstance(value, str) and not value.strip():
+            return None
+        return value
+
+    @field_validator("notable_roles")
+    @classmethod
+    def _clean_roles(cls, value: list[str]) -> list[str]:
+        cleaned: list[str] = []
+        for role in value:
+            role = role.strip()
+            if role and role.lower() not in {"n/a", "unknown", "none"} and role not in cleaned:
+                cleaned.append(role)
+        return cleaned
+
+    @field_validator("apply_or_source_url", mode="after")
+    @classmethod
+    def _valid_apply_url(cls, value: str | None) -> str | None:
+        return validate_http_url(value) if value else None
+
+
+class CompanySpotlightStory(ExtractedStoryBase):
+    category: Literal["company_spotlight"]
+    company: str = Field(min_length=1)
+    what_they_do: str = Field(min_length=1)
+    why_it_matters: str = Field(min_length=1)
+
+
+ExtractedStory = Annotated[
+    Union[FundraisingStory, TalentLeadershipStory, StartupsHiringStory, CompanySpotlightStory],
+    Field(discriminator="category"),
+]
+
+
+class ExtractionResponse(BaseModel):
+    """Top-level LLM response contract (validated after JSON parsing)."""
+
+    model_config = ConfigDict(str_strip_whitespace=True, extra="ignore")
+
+    relevance: RelevanceVerdict = RelevanceVerdict.RELEVANT
+    story: ExtractedStory | None = None
+    reason: str | None = None
+
+    @model_validator(mode="before")
+    @classmethod
+    def _drop_story_for_irrelevant(cls, data):
+        if isinstance(data, dict) and str(data.get("relevance", "")).lower() == "irrelevant":
+            return {**data, "story": None}
+        return data
+
+    @model_validator(mode="after")
+    def _consistent(self) -> "ExtractionResponse":
+        if self.relevance is RelevanceVerdict.IRRELEVANT:
+            object.__setattr__(self, "story", None)
+            return self
+        if self.story is None:
+            raise ValueError("relevant response must include a structured story")
+        return self
+
+
+def story_summary(story: ExtractedStory) -> str:
+    return story.summary
+
+
+def story_company(story: ExtractedStory) -> str | None:
+    if isinstance(story, (FundraisingStory, StartupsHiringStory, CompanySpotlightStory)):
+        return story.company
+    return None
