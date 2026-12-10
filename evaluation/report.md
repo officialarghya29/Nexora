@@ -1,6 +1,6 @@
 # Nexora Evaluation Report
 
-Generated: 2026-12-10T09:52:10.137239+00:00
+Generated: 2026-12-10T10:33:23.695378+00:00
 
 This report is produced by `python scripts/evaluate.py`. The dataset is
 synthetic, hand-labeled and small. It measures pipeline behavior and serves as a

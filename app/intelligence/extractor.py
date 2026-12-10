@@ -6,10 +6,8 @@ import json
 import re
 from dataclasses import dataclass, field
 
-from pydantic import ValidationError
-
 from app.core.config import Settings
-from app.core.exceptions import LLMError, LLMResponseError
+from app.core.exceptions import LLMResponseError
 from app.core.logging import get_logger
 from app.intelligence.llm_provider import LLMProvider, LLMUsage, estimate_cost
 from app.intelligence.prompts import (

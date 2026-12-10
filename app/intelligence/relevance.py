@@ -24,12 +24,15 @@ _IRRELEVANT_TERMS = {
     "recipe", "celebrity", "sports", "football", "cricket", "movie", "box office",
     "horoscope", "weather forecast", "fashion week",
 }
+_IRRELEVANT_RE = re.compile(
+    r"\b(?:" + "|".join(map(re.escape, sorted(_IRRELEVANT_TERMS))) + r")\b"
+)
 
 
 def relevance_score(title: str, text: str, category: str | None = None) -> float:
     """Heuristic 0..1 relevance score for technology/startup news."""
     haystack = f" {title} {text} ".lower()
-    if any(term in haystack for term in _IRRELEVANT_TERMS):
+    if _IRRELEVANT_RE.search(haystack):
         return 0.0
     matched = sum(weight for term, weight in _SIGNAL_TERMS.items() if term in haystack)
     if category in {"fundraising", "talent_leadership", "startups_hiring", "company_spotlight"}:

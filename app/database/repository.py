@@ -6,8 +6,18 @@ import json
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from sqlalchemy import Boolean, Date, DateTime, Integer, String, Text, create_engine, select
-from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, sessionmaker
+from sqlalchemy import (
+    Boolean,
+    Date,
+    DateTime,
+    Integer,
+    String,
+    Text,
+    create_engine,
+    func,
+    select,
+)
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 
 from app.core.config import BASE_DIR
 from app.core.exceptions import PersistenceError
@@ -70,9 +80,6 @@ class EditionRepository:
         )
         try:
             with self._session_factory() as session:
-                session.execute(
-                    select(EditionRecord).where(EditionRecord.is_published.is_(True))
-                )
                 # Demote previous editions and publish this one atomically.
                 for record in session.scalars(
                     select(EditionRecord).where(EditionRecord.is_published.is_(True))
@@ -132,7 +139,7 @@ class EditionRepository:
 
     def count(self) -> int:
         with self._session_factory() as session:
-            return len(session.scalars(select(EditionRecord.id)).all())
+            return int(session.scalar(select(func.count(EditionRecord.id))) or 0)
 
     @staticmethod
     def _to_edition(record: EditionRecord) -> Edition:

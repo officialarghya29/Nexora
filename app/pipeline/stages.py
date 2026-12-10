@@ -144,7 +144,7 @@ def build_introduction(stories: list[EditionStory], statistics: GenerationStatis
         else ""
     )
     return (
-        f"This edition covers {len(stories)} verified developments ({breakdown}) drawn "
+        f"This edition covers {len(stories)} developments ({breakdown}) drawn "
         f"from {statistics.items_parsed} collected articles after merging "
         f"{statistics.duplicates_merged} duplicate(s). Leading items: {leaders}.{review_note}"
     )

@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from app.core.config import Settings
-from app.core.exceptions import PipelineError, PersistenceError
+from app.core.exceptions import PersistenceError, PipelineError
 from app.core.logging import get_logger, log_event
 from app.core.metrics import METRICS
 from app.database.repository import EditionRepository
@@ -20,7 +20,7 @@ from app.ingestion.http import HttpClient
 from app.ingestion.orchestrator import IngestionOrchestrator
 from app.intelligence.extractor import ExtractionEngine
 from app.intelligence.llm_provider import LLMProvider, build_provider
-from app.intelligence.ranking import RankingEngine, RankedCandidate
+from app.intelligence.ranking import RankedCandidate, RankingEngine
 from app.intelligence.relevance import relevance_score
 from app.intelligence.verifier import VerificationEngine
 from app.models.edition import GenerationStatistics, SourceStats
@@ -235,22 +235,32 @@ class NewsPipeline:
         statistics.items_published = len(selected)
 
         # --- Stage 16-19: edition generation and validation --------------
+        # Freeze warning details before the edition is serialized so the stored
+        # edition and the API run summary report the same diagnostics.
+        statistics.errors = list(dict.fromkeys(warnings))
         statistics.duration_seconds = round(time.perf_counter() - started, 3)
         now = datetime.now(timezone.utc)
         edition = build_edition(selected, statistics, now=now)
         publisher = DigestPublisher(self.output_dir)
         try:
-            artifacts = publisher.publish(edition)
+            artifacts = publisher.prepare(edition)
+            publisher.write_archive(artifacts)
         except Exception as exc:  # noqa: BLE001
             raise PipelineError(f"digest generation failed: {exc}") from exc
 
         # --- Stage 20: persistence ---------------------------------------
+        # Persist before replacing the "latest" files so a failed publish never
+        # leaves the public output pointing at an edition the database rejected.
         try:
             self.repository.save_edition(edition, artifacts.markdown)
         except PersistenceError as exc:
             raise PipelineError(f"edition could not be persisted: {exc}") from exc
 
-        statistics.errors = list(dict.fromkeys(warnings))
+        try:
+            publisher.write_latest(artifacts)
+        except Exception as exc:  # noqa: BLE001
+            raise PipelineError(f"latest digest output could not be written: {exc}") from exc
+
         duration = time.perf_counter() - started
         status = "completed" if selected else "completed_empty"
         summary = PipelineRunSummary(

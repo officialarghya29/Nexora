@@ -7,7 +7,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
-from app.models.edition import GenerationStatistics, RankingScore
+from app.models.edition import GenerationStatistics
 from app.models.verification import ClaimVerification
 
 

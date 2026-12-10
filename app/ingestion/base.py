@@ -62,6 +62,11 @@ class BaseConnector(ABC):
         self.http = http
         self.settings = settings
 
+    @property
+    def max_items(self) -> int:
+        """Apply the global per-source cap on top of the source-local limit."""
+        return min(self.config.max_items, self.settings.max_articles_per_source)
+
     @abstractmethod
     async def fetch_raw(self) -> Any:
         """Fetch raw source material (feed text, HTML, ...)."""

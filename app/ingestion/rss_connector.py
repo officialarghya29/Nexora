@@ -89,7 +89,7 @@ class RSSConnector(BaseConnector):
             return []
 
         articles: list[Article] = []
-        for entry in entries[: self.config.max_items]:
+        for entry in entries[: self.max_items]:
             try:
                 title = normalize_title(entry.get("title", "") or "")
                 link = (entry.get("link", "") or "").strip()

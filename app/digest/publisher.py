@@ -24,7 +24,8 @@ class DigestPublisher:
     def __init__(self, output_dir: Path | str) -> None:
         self.output_dir = Path(output_dir)
 
-    def publish(self, edition: Edition) -> PublicationArtifacts:
+    def prepare(self, edition: Edition) -> PublicationArtifacts:
+        """Render and validate outputs without writing anything to disk."""
         markdown = build_edition_markdown(edition)
         payload = build_edition_json(edition)
 
@@ -46,20 +47,30 @@ class DigestPublisher:
             raise ProcessingError(f"edition payload is not JSON serializable: {exc}") from exc
 
         archive_dir = self.output_dir / "archive" / edition.edition_id
-        archive_dir.mkdir(parents=True, exist_ok=True)
-        archive_md = archive_dir / "edition.md"
-        archive_json = archive_dir / "edition.json"
-        archive_md.write_text(markdown, encoding="utf-8")
-        archive_json.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-
-        latest_md = self.output_dir / "edition.md"
-        latest_json = self.output_dir / "edition.json"
-        latest_md.write_text(markdown, encoding="utf-8")
-        latest_json.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-
         return PublicationArtifacts(
             markdown=markdown,
             payload=payload,
-            markdown_path=archive_md,
-            json_path=archive_json,
+            markdown_path=archive_dir / "edition.md",
+            json_path=archive_dir / "edition.json",
         )
+
+    def write_archive(self, artifacts: PublicationArtifacts) -> None:
+        artifacts.markdown_path.parent.mkdir(parents=True, exist_ok=True)
+        artifacts.markdown_path.write_text(artifacts.markdown, encoding="utf-8")
+        artifacts.json_path.write_text(
+            json.dumps(artifacts.payload, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+
+    def write_latest(self, artifacts: PublicationArtifacts) -> None:
+        self.output_dir.mkdir(parents=True, exist_ok=True)
+        (self.output_dir / "edition.md").write_text(artifacts.markdown, encoding="utf-8")
+        (self.output_dir / "edition.json").write_text(
+            json.dumps(artifacts.payload, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+
+    def publish(self, edition: Edition) -> PublicationArtifacts:
+        """Write both the immutable archive and the convenience latest files."""
+        artifacts = self.prepare(edition)
+        self.write_archive(artifacts)
+        self.write_latest(artifacts)
+        return artifacts

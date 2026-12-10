@@ -9,7 +9,7 @@ from app.intelligence.extractor import (
     normalize_payload,
     parse_json_response,
 )
-from app.intelligence.llm_provider import LLMUsage, MockLLMProvider
+from app.intelligence.llm_provider import MockLLMProvider
 from app.intelligence.prompts import SYSTEM_PROMPT, build_extraction_prompt
 from app.models.extraction import FundraisingStory, RelevanceVerdict
 from tests.conftest import NOVA_TC_URL, make_article, make_cluster

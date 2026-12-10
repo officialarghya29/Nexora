@@ -2,17 +2,20 @@
 
 from __future__ import annotations
 
+import json
 from datetime import timezone
 
 import httpx
 import pytest
 import respx
 
+from app.core.exceptions import SourceConfigError
 from app.ingestion.base import SourceConfig
 from app.ingestion.html_connector import HTMLConnector
 from app.ingestion.http import HttpClient
 from app.ingestion.orchestrator import IngestionOrchestrator
 from app.ingestion.rss_connector import AtomConnector, RSSConnector
+from app.ingestion.source_registry import load_sources
 from tests.conftest import fixture_text
 
 FEED_URL = "https://feeds.example.com/tech.xml"
@@ -45,6 +48,23 @@ async def test_rss_connector_returns_standardized_articles(settings):
     assert article.published_at.tzinfo == timezone.utc
     assert "customer support automation" in article.clean_text
     assert "<p>" not in article.clean_text
+
+
+@respx.mock
+@respx.mock
+async def test_global_max_articles_cap_overrides_source_limit(settings):
+    settings = settings.model_copy(update={"max_articles_per_source": 1})
+    respx.get(FEED_URL).mock(
+        return_value=httpx.Response(200, text=fixture_text("rss/techcrunch.xml"))
+    )
+    http = HttpClient(settings)
+    try:
+        result = await RSSConnector(_rss_config(), http, settings).fetch()
+    finally:
+        await http.aclose()
+
+    assert result.items_fetched == 1
+    assert len(result.articles) == 1
 
 
 @respx.mock
@@ -255,8 +275,35 @@ async def test_orchestrator_tolerates_partial_source_failure(settings):
 
 
 async def test_orchestrator_rejects_missing_source_config(tmp_path, settings):
-    from app.core.exceptions import SourceConfigError
-    from app.ingestion.source_registry import load_sources
-
     with pytest.raises(SourceConfigError):
         load_sources(tmp_path / "missing.json")
+
+
+def test_source_registry_rejects_duplicate_names(tmp_path):
+    config = tmp_path / "sources.json"
+    config.write_text(
+        json.dumps(
+            {
+                "sources": [
+                    {"name": "Same", "type": "rss", "url": "https://example.com/a.xml"},
+                    {"name": "Same", "type": "rss", "url": "https://example.com/b.xml"},
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    with pytest.raises(SourceConfigError, match="unique"):
+        load_sources(config)
+
+
+@respx.mock
+async def test_http_get_bytes_preserves_binary_payload(settings):
+    url = "https://example.com/image.png"
+    payload = b"\x89PNG\r\n\x1a\n\x00\xff"
+    respx.get(url).mock(return_value=httpx.Response(200, content=payload))
+    http = HttpClient(settings)
+    try:
+        assert await http.get_bytes(url) == payload
+    finally:
+        await http.aclose()

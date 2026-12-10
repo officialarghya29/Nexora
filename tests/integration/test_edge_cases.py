@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-import pytest
 import httpx
+import pytest
 import respx
 
 from app.core.exceptions import PersistenceError, PipelineError
@@ -14,8 +14,6 @@ from app.ingestion.rss_connector import RSSConnector
 from app.intelligence.llm_provider import MockLLMProvider
 from app.pipeline.orchestrator import NewsPipeline
 from tests.conftest import (
-    HELIO_URL,
-    NOVA_TC_URL,
     demo_llm_responses,
     fixture_text,
     make_article,
@@ -157,6 +155,57 @@ async def test_database_failure_is_reported_as_pipeline_failure(settings, monkey
     monkeypatch.setattr(repository, "save_edition", fail_save)
     with pytest.raises(PipelineError):
         await pipeline.run(articles_override=[make_article()])
+
+
+@respx.mock
+async def test_source_warnings_are_persisted_in_edition_statistics(settings):
+    good = SourceConfig(name="Good Feed", type="rss", url=FEED_URL)
+    bad = SourceConfig(
+        name="Bad Feed", type="rss", url="https://feeds.example.com/bad.xml"
+    )
+    respx.get(good.url).mock(
+        return_value=httpx.Response(200, text=fixture_text("rss/techcrunch.xml"))
+    )
+    respx.get(bad.url).mock(return_value=httpx.Response(503, text="unavailable"))
+
+    repository = EditionRepository(settings.database_url)
+    pipeline = NewsPipeline(
+        settings,
+        provider=MockLLMProvider(demo_llm_responses()),
+        repository=repository,
+        sources=[good, bad],
+    )
+    summary = await pipeline.run()
+
+    latest = repository.get_latest()
+    assert latest is not None
+    assert summary.warnings
+    assert latest.generation_statistics.errors == summary.warnings
+    assert any("Bad Feed" in warning for warning in summary.warnings)
+
+
+async def test_failed_persistence_keeps_previous_latest_output(settings, monkeypatch):
+    repository = EditionRepository(settings.database_url)
+    good = NewsPipeline(
+        settings, provider=MockLLMProvider(demo_llm_responses()), repository=repository
+    )
+    first = await good.run(articles_override=[make_article()])
+    first_markdown = (settings.output_dir / "edition.md").read_text()
+
+    failing = NewsPipeline(
+        settings, provider=MockLLMProvider(demo_llm_responses()), repository=repository
+    )
+
+    def fail_save(*args, **kwargs):
+        raise PersistenceError("disk is read-only")
+
+    monkeypatch.setattr(repository, "save_edition", fail_save)
+    with pytest.raises(PipelineError):
+        await failing.run(articles_override=[make_article()])
+
+    latest = repository.get_latest()
+    assert latest is not None and latest.edition_id == first.edition_id
+    assert (settings.output_dir / "edition.md").read_text() == first_markdown
 
 
 async def test_relevance_filter_drops_low_signal_story(settings, monkeypatch):

@@ -40,7 +40,7 @@ class HTMLConnector(BaseConnector):
             self.config.url,
             list_selector=self.config.list_selector,
             link_pattern=self.config.link_pattern,
-            limit=self.config.max_items,
+            limit=self.max_items,
         )
         result.items_fetched = len(links)
         if not links:

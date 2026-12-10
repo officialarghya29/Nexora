@@ -29,6 +29,13 @@ def load_sources(path: Path | str) -> list[SourceConfig]:
         except Exception as exc:  # noqa: BLE001
             raise SourceConfigError(f"invalid source at index {index}: {exc}") from exc
 
+    names = [source.name for source in sources]
+    duplicates = sorted({name for name in names if names.count(name) > 1})
+    if duplicates:
+        raise SourceConfigError(
+            "source names must be unique; duplicated: " + ", ".join(duplicates)
+        )
+
     enabled = [source for source in sources if source.enabled]
     if not enabled:
         raise SourceConfigError("no enabled sources configured")

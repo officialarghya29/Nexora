@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import timedelta
 
 from app.intelligence.ranking import RankingEngine
 from app.intelligence.relevance import relevance_score
@@ -11,7 +11,6 @@ from app.models.edition import RankingScore
 from app.models.verification import VerificationStatus
 from tests.conftest import (
     DEFAULT_PUBLISHED,
-    NOVA_TEXT,
     make_article,
     make_cluster,
     make_fundraising_story,
@@ -46,6 +45,20 @@ def test_relevance_prefers_startup_technology_news():
     assert tech >= 0.5
     assert cooking < 0.3
     assert tech > cooking
+
+
+def test_irrelevant_terms_match_whole_words_only():
+    # "sports" must not match inside "transportation".
+    transport = relevance_score(
+        "Transportation startup raises Series A funding",
+        "The logistics software company will hire engineers and expand its cloud platform.",
+    )
+    sports = relevance_score(
+        "Sports team wins the championship",
+        "A football club celebrated its victory after a dramatic final.",
+    )
+    assert transport >= 0.3
+    assert sports == 0.0
 
 
 def test_verified_story_outranks_unverified_story_with_same_inputs(settings):

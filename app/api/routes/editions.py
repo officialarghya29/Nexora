@@ -5,7 +5,6 @@ from __future__ import annotations
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 
 from app.api.schemas.editions import (
-    EditionDetailResponse,
     GenerationResponse,
     LatestEditionResponse,
 )

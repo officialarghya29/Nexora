@@ -9,7 +9,11 @@ from app.intelligence.verifier import (
     phrase_coverage,
     round_key,
 )
-from app.models.extraction import FundraisingStory, StartupsHiringStory, TalentLeadershipStory
+from app.models.extraction import (
+    FundraisingStory,
+    StartupsHiringStory,
+    TalentLeadershipStory,
+)
 from app.models.story import StoryCluster
 from app.models.verification import ClaimType, VerificationStatus
 from tests.conftest import (

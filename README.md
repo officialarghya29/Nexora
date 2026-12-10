@@ -15,7 +15,7 @@
   <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-0.166-009688?logo=fastapi&logoColor=white" />
   <img alt="Pydantic" src="https://img.shields.io/badge/Pydantic-v2-E92063" />
   <img alt="SQLite" src="https://img.shields.io/badge/SQLite-persistent-003B57?logo=sqlite&logoColor=white" />
-  <img alt="Tests" src="https://img.shields.io/badge/tests-128%20passed-22c55e" />
+  <img alt="Tests" src="https://img.shields.io/badge/tests-134%20passed-22c55e" />
   <img alt="Benchmark" src="https://img.shields.io/badge/benchmark-100%25-22d3ee" />
   <img alt="Live model" src="https://img.shields.io/badge/live%20model-16%20stories-a78bfa" />
   <img alt="Docker" src="https://img.shields.io/badge/Docker-verified-2496ED?logo=docker&logoColor=white" />
@@ -41,7 +41,7 @@
 <td align="center" width="25%">🛰️<br/><b>3 live sources</b><br/><sub>2 RSS + 1 HTML</sub></td>
 <td align="center" width="25%">🧬<br/><b>5-stage dedup</b><br/><sub>event-level, explainable</sub></td>
 <td align="center" width="25%">🛡️<br/><b>10/10 grounding</b><br/><sub>labeled verification cases</sub></td>
-<td align="center" width="25%">⚡<br/><b>128 tests</b><br/><sub>no API key required</sub></td>
+<td align="center" width="25%">⚡<br/><b>134 tests</b><br/><sub>no API key required</sub></td>
 </tr>
 </table>
 
@@ -81,7 +81,7 @@ Nexora treats the LLM as a **parser with a strict schema**, not an authority:
 | Markdown + JSON | One Edition model, publisher consistency check | Output sync tests |
 | SQLite persistence | Transactional publish, latest-only semantics | Restart tests (local + Docker) |
 | Publishing API | `POST /editions/generate`, `GET /editions/latest` | API tests + live calls |
-| Test suite | Fixtures + mocked HTTP + mocked LLM | 128 passed, zero credentials |
+| Test suite | Fixtures + mocked HTTP + mocked LLM | 134 passed, zero credentials |
 
 <img src="docs/chart-quality.svg" alt="Quality gates: clustering F1 100%, verification 100%, extraction conformance 100%" width="100%" />
 
@@ -498,30 +498,33 @@ model run against live sources; its full statistics are in the evaluation record
 
 ```bash
 pytest
+ruff check .
 ```
+
+Ruff runs the `E4`, `E7`, `E9`, `F` and `I` rules with a Python 3.11 target.
 
 | Suite | File | Tests |
 |---|---|---:|
 | Unit | `test_models.py` | 22 |
 | Unit | `test_similarity_dedup.py` | 12 |
-| Unit | `test_ingestion.py` | 11 |
+| Unit | `test_ingestion.py` | 14 |
 | Unit | `test_text_and_urls.py` | 11 |
 | Unit | `test_extraction.py` | 13 |
 | Unit | `test_verification.py` | 12 |
 | Unit | `test_llm_provider.py` | 8 |
-| Unit | `test_relevance_ranking.py` | 8 |
+| Unit | `test_relevance_ranking.py` | 9 |
 | Unit | `test_digest.py` | 7 |
 | Unit | `test_repository.py` | 4 |
 | Unit | `test_evaluation.py` | 3 |
-| Integration | `test_edge_cases.py` | 10 |
+| Integration | `test_edge_cases.py` | 12 |
 | Integration | `test_api.py` | 4 |
 | Integration | `test_pipeline.py` | 3 |
-| **Total** | | **128** |
+| **Total** | | **134** |
 
-Latest results: **128 passed** in the primary environment in 6.85 s. One dependency
+Latest results: **134 passed** in the primary environment in 4.26 s. One dependency
 deprecation warning; no test requires a private key or live website.
 
-<img src="docs/chart-tests.svg" alt="128 tests: 111 unit, 17 integration" width="100%" />
+<img src="docs/chart-tests.svg" alt="134 tests: 115 unit, 19 integration" width="100%" />
 
 <details>
 <summary><b>What the tests cover</b></summary>
@@ -536,6 +539,7 @@ deprecation warning; no test requires a private key or live website.
 - Relevance filtering, verification-aware ranking, explanations and completeness.
 - Digest consistency, JSON serialization, publisher writes.
 - Repository round trips, restart persistence, latest-only semantics, corrupt payloads.
+- A rejected database write cannot replace the previous latest digest or its database record.
 - OpenAI-compatible HTTP behavior, usage tokens, pricing, error and retry paths.
 - Full pipeline, API 201/404/500, headers, metrics, empty runs, caps, DB failures.
 
@@ -593,9 +597,9 @@ python scripts/build_charts.py
 ```
 
 Key configuration: `DATABASE_URL`, `OUTPUT_DIR`, `SOURCES_FILE`, `HTTP_RETRIES`,
-`INGESTION_CONCURRENCY`, `LLM_CONCURRENCY`, `TITLE_SIMILARITY_THRESHOLD`,
-`TEXT_SIMILARITY_THRESHOLD`, `RELEVANCE_THRESHOLD`, `MAX_DIGEST_STORIES`, and the five
-`WEIGHT_*` values. See [`.env.example`](.env.example).
+`INGESTION_CONCURRENCY`, `MAX_ARTICLES_PER_SOURCE`, `LLM_CONCURRENCY`,
+`TITLE_SIMILARITY_THRESHOLD`, `TEXT_SIMILARITY_THRESHOLD`, `RELEVANCE_THRESHOLD`,
+`MAX_DIGEST_STORIES`, and the five `WEIGHT_*` values. See [`.env.example`](.env.example).
 
 ## Data contracts
 
@@ -666,7 +670,7 @@ Nexora/
 │   └── database/               SQLAlchemy models + repository
 ├── config/sources.json
 ├── evaluation/                 dataset, harness, reports, live run record
-├── tests/                      128 unit + integration tests, RSS/HTML fixtures
+├── tests/                      134 unit + integration tests, RSS/HTML fixtures
 ├── examples/                   reproducible edition.md / edition.json
 ├── scripts/                    examples, evaluation, chart generation
 ├── docs/                       hero art, charts, genuine Swagger screenshot
@@ -706,7 +710,7 @@ Nexora/
 ## Demo checklist
 
 1. Show the hero, architecture and real quality charts.
-2. `pytest` → 128 passing, no keys.
+2. `pytest` → 134 passing, no keys.
 3. Start the API, open Swagger, trigger generation.
 4. Explain per-source ingestion stats and failure isolation.
 5. Show dedup evidence in the run summary.

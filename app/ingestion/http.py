@@ -33,7 +33,7 @@ class HttpClient:
         )
         self.retry_count = 0
 
-    async def get_text(self, url: str) -> str:
+    async def _get_response(self, url: str) -> httpx.Response:
         last_error: Exception | None = None
         attempts = self.settings.http_retries + 1
 
@@ -51,7 +51,7 @@ class HttpClient:
                         status=response.status_code,
                         attempts=attempt,
                     )
-                return response.text
+                return response
             except FetchError:
                 raise
             except (httpx.TimeoutException, httpx.TransportError, httpx.HTTPError) as exc:
@@ -70,8 +70,11 @@ class HttpClient:
             attempts=attempts,
         )
 
+    async def get_text(self, url: str) -> str:
+        return (await self._get_response(url)).text
+
     async def get_bytes(self, url: str) -> bytes:
-        return (await self.get_text(url)).encode("utf-8", errors="replace")
+        return (await self._get_response(url)).content
 
     async def aclose(self) -> None:
         if self._owns_client:

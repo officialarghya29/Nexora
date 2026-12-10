@@ -3,16 +3,14 @@
 from __future__ import annotations
 
 import httpx
-import pytest
 import respx
 from fastapi.testclient import TestClient
 
-from app.core.config import Settings
 from app.ingestion.base import SourceConfig
 from app.intelligence.llm_provider import MockLLMProvider
 from app.main import create_app
 from tests.conftest import demo_llm_responses, fixture_text
-from tests.integration.test_pipeline import mock_all_http, fixture_sources
+from tests.integration.test_pipeline import fixture_sources, mock_all_http
 
 
 def test_latest_returns_404_when_no_edition(settings):
