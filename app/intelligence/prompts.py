@@ -33,8 +33,9 @@ Categories and required fields:
   required), why_it_matters (string, required), summary (string, required),
   headline (string, required).
 
-Every story object also contains: "category", "source_urls" (array of supplied
-URLs), and may include "confidence" between 0 and 1. Never include extra keys.
+Every story object also contains: "category" and may include "confidence"
+between 0 and 1. You may omit "source_urls"; the collector stamps verified
+collected URLs. Never include extra keys.
 """
 
 JSON_SHAPE = """Return exactly this top-level shape:

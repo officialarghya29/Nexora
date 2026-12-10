@@ -31,11 +31,14 @@ def _singularize(token: str) -> str:
 
 
 def tokenize(text: str) -> list[str]:
-    return [
-        _singularize(token)
-        for token in _TOKEN_RE.findall((text or "").lower())
-        if token not in STOPWORDS
-    ]
+    tokens: list[str] = []
+    for raw in _TOKEN_RE.findall((text or "").lower()):
+        # The pattern permits punctuation inside tokens (f-prime, 1.5) but a
+        # sentence-final period must not become part of the token.
+        token = raw.rstrip("'&.-")
+        if token and token not in STOPWORDS:
+            tokens.append(_singularize(token))
+    return tokens
 
 
 def significant_tokens(text: str) -> set[str]:

@@ -24,7 +24,7 @@ from app.models.verification import (
 from app.processing.similarity import significant_tokens
 
 _AMOUNT_RE = re.compile(
-    r"\$\s?(\d[\d,]*(?:\.\d+)?)\s*(million|billion|thousand|m|bn|b|k)?",
+    r"(?:[$€£]|usd|eur|gbp)?\s?(\d[\d,]*(?:\.\d+)?)\s*(million|billion|thousand|m|bn|b|k)?",
     re.IGNORECASE,
 )
 _MULTIPLIERS = {
@@ -45,12 +45,20 @@ def normalize_phrase(text: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9$%.\s-]", " ", text)).strip()
 
 
+def _canonical_entities(text: str) -> str:
+    text = normalize_phrase(text)
+    text = re.sub(r"\ba16z\b", "andreessen horowitz", text)
+    text = re.sub(r"\by combinator\b", "ycombinator", text)
+    text = re.sub(r"\byc\b", "ycombinator", text)
+    return text
+
+
 def phrase_coverage(text: str, phrase: str) -> float:
     """Fraction of a phrase's significant tokens present in the text."""
-    wanted = significant_tokens(phrase)
+    wanted = significant_tokens(_canonical_entities(phrase))
     if not wanted:
         return 0.0
-    haystack = significant_tokens(text)
+    haystack = significant_tokens(_canonical_entities(text))
     return len(wanted & haystack) / len(wanted)
 
 
@@ -235,12 +243,19 @@ class VerificationEngine:
                         f"Previous role: {story.previous_role}",
                         ClaimType.PREVIOUS_ROLE,
                         story.previous_role,
-                        0.6,
+                        0.75,
+                        allow_partial=False,
                     )
                 )
             if story.new_role:
                 checks.append(
-                    _Check(f"New role: {story.new_role}", ClaimType.NEW_ROLE, story.new_role, 0.6)
+                    _Check(
+                        f"New role: {story.new_role}",
+                        ClaimType.NEW_ROLE,
+                        story.new_role,
+                        0.75,
+                        allow_partial=False,
+                    )
                 )
         elif isinstance(story, StartupsHiringStory):
             checks.append(

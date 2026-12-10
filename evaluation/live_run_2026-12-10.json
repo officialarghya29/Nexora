@@ -1,0 +1,71 @@
+{
+  "recorded_at": "2026-12-10T09:40:48Z",
+  "run_type": "live",
+  "provider": "openrouter",
+  "protocol": "openai-compatible",
+  "model": "openai/gpt-4o-mini",
+  "pricing_usd_per_1k_tokens": {
+    "input": 0.00015,
+    "output": 0.0006
+  },
+  "edition_id": "f332f0d7f872437ea5189a0986086490",
+  "status": "completed",
+  "duration_seconds": 40.85,
+  "ingestion": {
+    "sources_configured": 3,
+    "sources_succeeded": 3,
+    "items_fetched": 28,
+    "items_parsed": 28,
+    "items_rejected": 0,
+    "per_source": {
+      "TechCrunch Startups": 12,
+      "The Verge": 10,
+      "Tech.eu": 6
+    }
+  },
+  "clustering": {
+    "unique_clusters": 28,
+    "duplicates_merged": 0
+  },
+  "extraction": {
+    "llm_requests": 28,
+    "llm_failures": 0,
+    "retries": 0,
+    "stories_extracted": 16
+  },
+  "verification": {
+    "verified": 16,
+    "partially_verified": 0,
+    "unverified": 0,
+    "conflicting": 0,
+    "flagged_for_review": 0,
+    "filtered_low_relevance": 0
+  },
+  "publication": {
+    "stories_published": 16,
+    "categories": {
+      "fundraising": 14,
+      "company_spotlight": 2
+    },
+    "source_count": 2
+  },
+  "usage": {
+    "input_tokens": 47905,
+    "output_tokens": 2418,
+    "total_tokens": 50323,
+    "estimated_cost_usd": 0.008636
+  },
+  "first_pass_history": {
+    "note": "The first live pass exposed a schema reliability bug: the model omitted source_urls, causing 44 rejected attempts and only 1 published story. Source provenance is now stamped from collected articles, and the clean rerun above recorded 0 failures.",
+    "llm_requests": 58,
+    "llm_failures": 44,
+    "stories_published": 1,
+    "duration_seconds": 81.105
+  },
+  "caveats": [
+    "Single live run on one day; news composition changes every run.",
+    "No human-labeled precision/recall set exists for this live corpus.",
+    "The API key used for this run is not stored in the repository.",
+    "Cost is an estimate from configured per-token prices, not a provider invoice."
+  ]
+}

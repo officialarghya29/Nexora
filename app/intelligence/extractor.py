@@ -17,7 +17,7 @@ from app.intelligence.prompts import (
     build_correction_prompt,
     build_extraction_prompt,
 )
-from app.models.extraction import ExtractionResponse, RelevanceVerdict
+from app.models.extraction import Category, ExtractionResponse, RelevanceVerdict
 from app.models.story import StoryCluster
 
 logger = get_logger(__name__)
@@ -43,6 +43,40 @@ def parse_json_response(text: str) -> dict:
             raise LLMResponseError("LLM JSON response must be an object")
         return payload
     raise LLMResponseError("LLM response is not valid JSON")
+
+
+def normalize_payload(payload: dict) -> dict:
+    """Recover the two wrapper shapes models occasionally return.
+
+    Some models nest the category object directly under its category name, or
+    return ``{"story": {"fundraising": {...}}}`` without the discriminator.
+    Both are unambiguous to repair, so they do not cost a retry.
+    """
+    categories = {category.value for category in Category}
+
+    def unwrap(value: object) -> dict | None:
+        if not isinstance(value, dict) or "category" in value:
+            return None
+        keys = [key for key in value if key in categories]
+        if len(keys) == 1 and isinstance(value[keys[0]], dict):
+            key = keys[0]
+            return {"category": key, **value[key]}
+        return None
+
+    story = unwrap(payload.get("story"))
+    if story is not None:
+        return {**payload, "story": story}
+
+    if "story" not in payload and "relevance" not in payload:
+        keys = [key for key in payload if key in categories]
+        if len(keys) == 1 and isinstance(payload[keys[0]], dict):
+            key = keys[0]
+            return {
+                **payload,
+                "relevance": "relevant",
+                "story": {"category": key, **payload[key]},
+            }
+    return payload
 
 
 @dataclass
@@ -104,7 +138,7 @@ class ExtractionEngine:
                     system_prompt=SYSTEM_PROMPT, user_prompt=prompt
                 )
                 self._record_usage(response.usage)
-                payload = parse_json_response(response.text)
+                payload = normalize_payload(parse_json_response(response.text))
                 parsed = ExtractionResponse.model_validate(payload)
             except Exception as exc:  # noqa: BLE001 - one failure must not crash the pipeline
                 self.failures += 1
@@ -127,18 +161,22 @@ class ExtractionEngine:
                 )
 
             story = parsed.story
-            accepted_urls = [url for url in story.source_urls if url in allowed_urls]
-            if not accepted_urls:
-                accepted_urls = [cluster.source_urls[0]]
+            unapproved = [url for url in story.source_urls if url not in allowed_urls]
+            # Provenance always comes from collected articles, never from the
+            # model. This keeps citations grounded even when a model invents or
+            # omits them.
+            if unapproved:
                 story = story.model_copy(
                     update={
-                        "source_urls": accepted_urls,
+                        "source_urls": list(cluster.source_urls),
                         "needs_review": True,
-                        "review_reason": "LLM cited source URLs that were not supplied; replaced with collected source URL.",
+                        "review_reason": "LLM cited source URLs that were not supplied; replaced with collected source URLs.",
                     }
                 )
-            elif len(accepted_urls) != len(story.source_urls):
-                story = story.model_copy(update={"source_urls": accepted_urls})
+            elif story.source_urls != list(cluster.source_urls):
+                story = story.model_copy(
+                    update={"source_urls": list(cluster.source_urls)}
+                )
 
             return ExtractionOutcome(
                 cluster=cluster,

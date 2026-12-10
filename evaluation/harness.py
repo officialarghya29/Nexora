@@ -246,7 +246,7 @@ def render_report(
         "",
         f"Generated: {generated_at}",
         "",
-        "This report is produced by `PYTHONPATH=. python scripts/evaluate.py`. The dataset is",
+        "This report is produced by `python scripts/evaluate.py`. The dataset is",
         "synthetic, hand-labeled and small. It measures pipeline behavior and serves as a",
         "regression benchmark; it is **not** a real-world model-quality benchmark.",
         "",

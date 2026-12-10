@@ -4,7 +4,11 @@ from __future__ import annotations
 
 import json
 
-from app.intelligence.extractor import ExtractionEngine, parse_json_response
+from app.intelligence.extractor import (
+    ExtractionEngine,
+    normalize_payload,
+    parse_json_response,
+)
 from app.intelligence.llm_provider import LLMUsage, MockLLMProvider
 from app.intelligence.prompts import SYSTEM_PROMPT, build_extraction_prompt
 from app.models.extraction import FundraisingStory, RelevanceVerdict
@@ -97,6 +101,54 @@ async def test_invented_source_url_is_replaced_and_flagged(settings):
     assert outcome.story.source_urls == [NOVA_TC_URL]
     assert outcome.story.needs_review is True
     assert "not supplied" in (outcome.story.review_reason or "")
+
+
+async def test_omitted_source_urls_are_stamped_from_collected_articles(settings):
+    response = _valid_response()
+    del response["story"]["source_urls"]
+    engine = ExtractionEngine(MockLLMProvider([response]), settings)
+    outcome = await engine.extract(_cluster())
+
+    assert outcome.error is None
+    assert outcome.story is not None
+    assert outcome.story.source_urls == [NOVA_TC_URL]
+    assert "not supplied" not in (outcome.story.review_reason or "")
+    assert engine.requests == 1
+
+
+async def test_category_wrapper_shape_is_normalized(settings):
+    wrapped = {
+        "fundraising": {
+            "headline": "NovaAI raises $12M Series A",
+            "company": "NovaAI",
+            "round": "Series A",
+            "amount": "$12M",
+            "investors": [],
+            "summary": "NovaAI raised $12M in Series A funding.",
+        }
+    }
+    engine = ExtractionEngine(MockLLMProvider([wrapped]), settings)
+    outcome = await engine.extract(_cluster())
+
+    assert outcome.error is None
+    assert isinstance(outcome.story, FundraisingStory)
+    assert outcome.story.source_urls == [NOVA_TC_URL]
+
+
+def test_normalize_payload_recovers_nested_story_wrapper():
+    payload = {
+        "relevance": "relevant",
+        "story": {
+            "talent_leadership": {
+                "headline": "Ada joins Helio",
+                "person": "Ada",
+                "summary": "Ada joined Helio.",
+            }
+        },
+    }
+    normalized = normalize_payload(payload)
+    assert normalized["story"]["category"] == "talent_leadership"
+    assert normalized["story"]["person"] == "Ada"
 
 
 async def test_irrelevant_verdict_is_preserved(settings):

@@ -56,6 +56,8 @@ def settings(tmp_path: Path) -> Settings:
         database_url=f"sqlite:///{tmp_path / 'test.db'}",
         output_dir=tmp_path / "output",
         llm_provider="mock",
+        llm_input_price_per_1k=None,
+        llm_output_price_per_1k=None,
         http_retries=0,
         http_backoff_base=0.01,
         min_article_chars=120,

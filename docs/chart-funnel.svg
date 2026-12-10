@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" role="img" aria-label="SIGNAL FUNNEL">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="585" viewBox="0 0 1200 585" role="img" aria-label="SIGNAL FUNNEL">
 <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0" stop-color="#070b16"/><stop offset="1" stop-color="#111a30"/>
@@ -14,10 +14,10 @@
     <path d="M36 0H0V36" fill="none" stroke="#1b2740" stroke-width="1"/>
   </pattern>
 </defs>
-<rect width="1200" height="430" fill="url(#bg)"/>
-<rect width="1200" height="430" fill="url(#grid)" opacity="0.55"/>
+<rect width="1200" height="585" fill="url(#bg)"/>
+<rect width="1200" height="585" fill="url(#grid)" opacity="0.55"/>
 <text x="44" y="58" fill="#e2e8f0" font-family="Inter,Segoe UI,system-ui,sans-serif" font-size="25" font-weight="700">SIGNAL FUNNEL</text>
-<text x="44" y="85" fill="#8ea0bd" font-family="Inter,Segoe UI,system-ui,sans-serif" font-size="13">Captured runs · fixture pipeline vs live ingestion with mock LLM</text>
+<text x="44" y="85" fill="#8ea0bd" font-family="Inter,Segoe UI,system-ui,sans-serif" font-size="13">Captured runs · fixture pipeline · live ingestion with mock LLM · live OpenRouter model</text>
 
 <text x="44" y="116" fill="#8ea0bd" font-family="Inter,Segoe UI,system-ui,sans-serif"
       font-size="12" font-weight="700" letter-spacing="1.6">FIXTURE PIPELINE</text>
@@ -44,7 +44,7 @@
       font-size="12">Published</text>
 
 <text x="44" y="271" fill="#8ea0bd" font-family="Inter,Segoe UI,system-ui,sans-serif"
-      font-size="12" font-weight="700" letter-spacing="1.6">LIVE INGESTION (3 SOURCES)</text>
+      font-size="12" font-weight="700" letter-spacing="1.6">LIVE INGESTION (MOCK LLM)</text>
 
 <rect x="44" y="285" width="320" height="54" rx="14" fill="#101a2e" stroke="#1e2c49"/>
 <rect x="44" y="285" width="320" height="54" rx="14" fill="#a78bfa" opacity="0.24" stroke="#a78bfa" stroke-opacity="0.65"/>
@@ -67,7 +67,31 @@
 <text x="806" y="357" fill="#8ea0bd" font-family="Inter,Segoe UI,system-ui,sans-serif"
       font-size="12">Published</text>
 
-<text x="44" y="404" fill="#8ea0bd" font-family="Inter,Segoe UI,system-ui,sans-serif" font-size="12">
-  Live run used the mock provider by design, so 0 stories were published: ingestion was real, extraction refused to invent news.
+<text x="44" y="426" fill="#8ea0bd" font-family="Inter,Segoe UI,system-ui,sans-serif"
+      font-size="12" font-weight="700" letter-spacing="1.6">LIVE MODEL · OPENROUTER GPT-4O-MINI</text>
+
+<rect x="44" y="440" width="320" height="54" rx="14" fill="#101a2e" stroke="#1e2c49"/>
+<rect x="44" y="440" width="320" height="54" rx="14" fill="#f472b6" opacity="0.24" stroke="#f472b6" stroke-opacity="0.65"/>
+<text x="62" y="474" fill="#e2e8f0" font-family="Inter,Segoe UI,system-ui,sans-serif"
+      font-size="22" font-weight="700">28</text>
+<text x="62" y="512" fill="#8ea0bd" font-family="Inter,Segoe UI,system-ui,sans-serif"
+      font-size="12">Collected</text>
+
+<rect x="416" y="440" width="320" height="54" rx="14" fill="#101a2e" stroke="#1e2c49"/>
+<rect x="416" y="440" width="320" height="54" rx="14" fill="#f472b6" opacity="0.42" stroke="#f472b6" stroke-opacity="0.65"/>
+<text x="434" y="474" fill="#e2e8f0" font-family="Inter,Segoe UI,system-ui,sans-serif"
+      font-size="22" font-weight="700">28</text>
+<text x="434" y="512" fill="#8ea0bd" font-family="Inter,Segoe UI,system-ui,sans-serif"
+      font-size="12">Unique clusters</text>
+
+<rect x="788" y="440" width="320" height="54" rx="14" fill="#101a2e" stroke="#1e2c49"/>
+<rect x="788" y="440" width="182" height="54" rx="14" fill="#f472b6" opacity="0.6" stroke="#f472b6" stroke-opacity="0.65"/>
+<text x="806" y="474" fill="#e2e8f0" font-family="Inter,Segoe UI,system-ui,sans-serif"
+      font-size="22" font-weight="700">16</text>
+<text x="806" y="512" fill="#8ea0bd" font-family="Inter,Segoe UI,system-ui,sans-serif"
+      font-size="12">Published</text>
+
+<text x="44" y="558" fill="#8ea0bd" font-family="Inter,Segoe UI,system-ui,sans-serif" font-size="12">
+  Live model run: 28 extraction requests, 0 failures, 16 verified stories. Mock runs prove the plumbing without inventing content.
 </text>
 </svg>

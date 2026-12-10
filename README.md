@@ -15,8 +15,9 @@
   <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-0.166-009688?logo=fastapi&logoColor=white" />
   <img alt="Pydantic" src="https://img.shields.io/badge/Pydantic-v2-E92063" />
   <img alt="SQLite" src="https://img.shields.io/badge/SQLite-persistent-003B57?logo=sqlite&logoColor=white" />
-  <img alt="Tests" src="https://img.shields.io/badge/tests-123%20passed-22c55e" />
+  <img alt="Tests" src="https://img.shields.io/badge/tests-128%20passed-22c55e" />
   <img alt="Benchmark" src="https://img.shields.io/badge/benchmark-100%25-22d3ee" />
+  <img alt="Live model" src="https://img.shields.io/badge/live%20model-16%20stories-a78bfa" />
   <img alt="Docker" src="https://img.shields.io/badge/Docker-verified-2496ED?logo=docker&logoColor=white" />
 </p>
 
@@ -40,7 +41,7 @@
 <td align="center" width="25%">🛰️<br/><b>3 live sources</b><br/><sub>2 RSS + 1 HTML</sub></td>
 <td align="center" width="25%">🧬<br/><b>5-stage dedup</b><br/><sub>event-level, explainable</sub></td>
 <td align="center" width="25%">🛡️<br/><b>10/10 grounding</b><br/><sub>labeled verification cases</sub></td>
-<td align="center" width="25%">⚡<br/><b>123 tests</b><br/><sub>no API key required</sub></td>
+<td align="center" width="25%">⚡<br/><b>128 tests</b><br/><sub>no API key required</sub></td>
 </tr>
 </table>
 
@@ -50,8 +51,9 @@
 [Theory → practice](#the-intelligence-layer) · [Sources](#sources) · [Dedup](#deduplication) ·
 [Extraction](#structured-extraction) · [Verification](#verification) · [Ranking](#ranking) ·
 [Digest](#digest) · [Storage](#storage) · [API](#api) · [Observability](#observability) ·
-[Docker](#docker) · [Evaluation](#evaluation) · [Run ledger](#run-ledger) ·
-[Test suite](#test-suite) · [Quickstart](#quickstart) · [Limitations](#limitations)
+[Docker](#docker) · [Evaluation](#evaluation) · [Live validation](#live-model-validation) ·
+[Run ledger](#run-ledger) · [Test suite](#test-suite) · [Quickstart](#quickstart) ·
+[Limitations](#limitations)
 
 ## Why Nexora
 
@@ -79,7 +81,7 @@ Nexora treats the LLM as a **parser with a strict schema**, not an authority:
 | Markdown + JSON | One Edition model, publisher consistency check | Output sync tests |
 | SQLite persistence | Transactional publish, latest-only semantics | Restart tests (local + Docker) |
 | Publishing API | `POST /editions/generate`, `GET /editions/latest` | API tests + live calls |
-| Test suite | Fixtures + mocked HTTP + mocked LLM | 123 passed, zero credentials |
+| Test suite | Fixtures + mocked HTTP + mocked LLM | 128 passed, zero credentials |
 
 <img src="docs/chart-quality.svg" alt="Quality gates: clustering F1 100%, verification 100%, extraction conformance 100%" width="100%" />
 
@@ -260,9 +262,10 @@ The provider layer is independent of any vendor:
 - `MockLLMProvider` — deterministic and credential-free; drives tests, CI and offline samples.
 
 Extraction runs with bounded concurrency (`LLM_CONCURRENCY`, default 3). Responses are parsed
-(tolerating fences), validated against a discriminated Pydantic union, retried on failure, and
-checked for invented source URLs. A single failure is skipped; **if every attempt fails, the
-edition is not published**.
+(tolerating fences), validated against a discriminated Pydantic union, and retried on failure.
+Provenance is never trusted to the model: source URLs are stamped from the collected cluster
+before verification, so an omitted or invented citation cannot break or poison a story. A
+single failure is skipped; **if every attempt fails, the edition is not published**.
 
 | Category | Required core | Optional / nullable |
 |---|---|---|
@@ -285,9 +288,12 @@ returned as irrelevant rather than forced into one.
 
 Verification checks company and person names, funding amounts and rounds, investors, previous
 and new roles, hiring roles, employment stage and company descriptions. Amounts are compared
-numerically; series letters are compared exactly (`Series C` cannot match `Series B`).
-Copied text from the same domain is not counted as independent corroboration. Invented source
-URLs force `needs_review` even when the facts themselves check out.
+numerically across `$`, `€`, `£`, `M`, `billion` and plain numbers; series letters are compared
+exactly (`Series C` cannot match `Series B`). Entity aliases handle `YC` ↔ `Y Combinator` and
+`a16z` ↔ `Andreessen Horowitz`, while sentence punctuation no longer hides a name. Model
+placeholders such as `Unknown` normalize to `null` instead of becoming facts. Copied text from
+the same domain is not counted as independent corroboration. Unapproved source URLs force
+`needs_review` even when the facts themselves check out.
 
 ## Ranking
 
@@ -444,7 +450,33 @@ corpus remains future work. The benchmark also exposed a real edge case: employm
 `Series C` used to match text containing `Series B` because both contain "series". The matcher
 now compares series letters exactly, and the case is locked into the suite.
 
-<img src="docs/chart-funnel.svg" alt="Fixture funnel 6 → 5 → 3; live ingestion 28 → 28 → 0 with mock provider" width="100%" />
+## Live model validation
+
+A full edition was produced with a real OpenAI-compatible provider, not a mock. The raw summary
+is committed as [`evaluation/live_run_2026-12-10.json`](evaluation/live_run_2026-12-10.json);
+the key and article bodies are intentionally absent.
+
+| Signal | Measured result |
+|---|---|
+| Provider / model | OpenRouter · `openai/gpt-4o-mini` |
+| Ingestion | 28 fetched, 28 parsed, 0 rejected across 3 sources |
+| Extraction | 28 requests, **0 failures**, 0 retries |
+| Published | **16 stories** — 14 fundraising, 2 company spotlight |
+| Verification | **16 verified**, 0 partial, 0 review flags |
+| Usage | 47,905 input + 2,418 output = 50,323 tokens |
+| Estimated cost | **$0.008636** using configured per-token prices |
+| Wall time | 40.85 s |
+
+An initial live pass exposed a reliability bug: the model omitted `source_urls`, so 44 of 58
+attempts were rejected and only one story published. The fix moved provenance stamping into the
+collector and normalized category-wrapper responses; the clean rerun above recorded zero
+failures. That first pass is preserved in the JSON record rather than hidden.
+
+This is operational evidence, not a human fact-check: 16/16 means every extracted claim matched
+the supplied article text under the lexical verifier. It is a single day's news and should be
+repeated across providers, days and a labeled corpus before making accuracy claims.
+
+<img src="docs/chart-funnel.svg" alt="Fixture funnel 6 → 5 → 3; live mock run 28 → 28 → 0; live OpenRouter run 28 → 28 → 16" width="100%" />
 
 ## Run ledger
 
@@ -455,10 +487,12 @@ Actual captured executions on 2026-12-10 (no synthetic metrics).
 | Fixture digest (mock) | 2 | 6 | 6 | 0 | 5 | 1 | 3 | 0.019 s | 3 categories, 0 review |
 | Live host (mock) | 3 | 28 | 28 | 0 | 28 | 0 | 0 | — | all sources succeeded |
 | Docker live (mock) | 3 | 28 | 28 | 0 | 28 | 0 | 0 | 16.52 s | health + metrics + restart persistence |
+| **Live OpenRouter (gpt-4o-mini)** | **3** | **28** | **28** | **0** | **28** | **0** | **16** | **40.85 s** | **16 verified, 0 review, 50,323 tokens, $0.008636** |
 | Source-isolation run | 3 | 15 | 2 | 13 | 2 | 0 | 0 | 2.309 s | TechCrunch OK; VB 429; Crunchbase 403 |
 
-Live runs with the mock provider publish nothing by design. They prove ingestion, clustering,
-error isolation, API and persistence behavior without pretending to have model output.
+Mock-provider runs publish nothing by design: they prove ingestion, clustering, error isolation,
+API and persistence behavior without pretending to have model output. The live row is a real
+model run against live sources; its full statistics are in the evaluation record.
 
 ## Test suite
 
@@ -472,8 +506,8 @@ pytest
 | Unit | `test_similarity_dedup.py` | 12 |
 | Unit | `test_ingestion.py` | 11 |
 | Unit | `test_text_and_urls.py` | 11 |
-| Unit | `test_extraction.py` | 10 |
-| Unit | `test_verification.py` | 10 |
+| Unit | `test_extraction.py` | 13 |
+| Unit | `test_verification.py` | 12 |
 | Unit | `test_llm_provider.py` | 8 |
 | Unit | `test_relevance_ranking.py` | 8 |
 | Unit | `test_digest.py` | 7 |
@@ -482,12 +516,12 @@ pytest
 | Integration | `test_edge_cases.py` | 10 |
 | Integration | `test_api.py` | 4 |
 | Integration | `test_pipeline.py` | 3 |
-| **Total** | | **123** |
+| **Total** | | **128** |
 
-Latest results: **123 passed** in a fresh virtualenv (3.49 s) and in the primary environment
-(6.68 s). One dependency deprecation warning; no test requires a private key or live website.
+Latest results: **128 passed** in the primary environment in 6.85 s. One dependency
+deprecation warning; no test requires a private key or live website.
 
-<img src="docs/chart-tests.svg" alt="123 tests: 106 unit, 17 integration" width="100%" />
+<img src="docs/chart-tests.svg" alt="128 tests: 111 unit, 17 integration" width="100%" />
 
 <details>
 <summary><b>What the tests cover</b></summary>
@@ -537,10 +571,21 @@ LLM_INPUT_PRICE_PER_1K=
 LLM_OUTPUT_PRICE_PER_1K=
 ```
 
+OpenRouter works through the same adapter:
+
+```dotenv
+LLM_PROVIDER=openai
+LLM_API_KEY=sk-or-v1-...
+LLM_BASE_URL=https://openrouter.ai/api/v1
+LLM_MODEL=openai/gpt-4o-mini
+LLM_INPUT_PRICE_PER_1K=0.00015
+LLM_OUTPUT_PRICE_PER_1K=0.0006
+```
+
 Useful commands:
 
 ```bash
-python -m app.cli generate        # full pipeline
+python -m app.cli generate        # full pipeline (uses LLM_PROVIDER from .env)
 python -m app.cli latest          # latest edition JSON
 python scripts/evaluate.py
 python scripts/build_examples.py
@@ -620,8 +665,8 @@ Nexora/
 │   ├── digest/                 Markdown, JSON, publisher
 │   └── database/               SQLAlchemy models + repository
 ├── config/sources.json
-├── evaluation/                 dataset, harness, measured report
-├── tests/                      123 unit + integration tests, RSS/HTML fixtures
+├── evaluation/                 dataset, harness, reports, live run record
+├── tests/                      128 unit + integration tests, RSS/HTML fixtures
 ├── examples/                   reproducible edition.md / edition.json
 ├── scripts/                    examples, evaluation, chart generation
 ├── docs/                       hero art, charts, genuine Swagger screenshot
@@ -634,8 +679,10 @@ Nexora/
 
 ## Limitations
 
-- **No real-model run is committed.** No LLM key was available; the OpenAI-compatible adapter
-  is covered with mocked HTTP (tokens, retries, errors, pricing). Configure a key to exercise it.
+- **The live run is a single snapshot.** It proves the real provider path works end to end, not
+  that extraction is universally accurate. News composition, model versions and prices change.
+- **Verification is lexical, not human fact-checking.** It matches grounded claims but can still
+  miss a nuanced falsehood or conservatively flag a heavy paraphrase.
 - **Live sources drift.** Markup and bot policies change; blocked sources are reported, not
   bypassed. Selectors live in configuration.
 - **The benchmark is synthetic and small.** 100% means "pipeline contract is correct on 11
@@ -649,8 +696,9 @@ Nexora/
 
 ## Roadmap
 
-- Run a live edition with a real provider and publish the measured results.
-- Grow the evaluation set with human-labeled live articles and report precision/recall honestly.
+- Repeat live editions across days and providers, and grow a human-labeled live set for honest
+  extraction precision/recall.
+- Add per-source quality tracking so a degrading source is down-ranked before it reaches readers.
 - Add embedding-based dedup only if it beats the lexical baseline on that set.
 - Postgres + scheduled generation + email delivery adapter.
 - OpenTelemetry traces and persistent metrics beyond one process.
@@ -658,7 +706,7 @@ Nexora/
 ## Demo checklist
 
 1. Show the hero, architecture and real quality charts.
-2. `pytest` → 123 passing, no keys.
+2. `pytest` → 128 passing, no keys.
 3. Start the API, open Swagger, trigger generation.
 4. Explain per-source ingestion stats and failure isolation.
 5. Show dedup evidence in the run summary.
@@ -667,6 +715,7 @@ Nexora/
 8. Show a `needs_review` example and why it was flagged.
 9. Restart the API/container and show the same latest edition.
 10. Run the evaluation harness and show the measured report.
+11. Open the live-run record: 28 requests, 0 failures, 16 verified stories, cost and latency.
 11. Close with limitations and the roadmap.
 
 ---

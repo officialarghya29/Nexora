@@ -35,6 +35,25 @@ class RelevanceVerdict(StrEnum):
     IRRELEVANT = "irrelevant"
 
 
+_UNKNOWN_VALUES = {
+    "unknown",
+    "n/a",
+    "na",
+    "none",
+    "null",
+    "not disclosed",
+    "undisclosed",
+    "not specified",
+}
+
+
+def _null_if_unknown(value):
+    """Treat model placeholders as absent facts, never as text values."""
+    if isinstance(value, str) and value.strip().lower() in _UNKNOWN_VALUES:
+        return None
+    return value
+
+
 class ExtractedStoryBase(BaseModel):
     """Fields shared by every extracted story."""
 
@@ -42,7 +61,10 @@ class ExtractedStoryBase(BaseModel):
 
     headline: str = Field(min_length=3)
     summary: str = Field(min_length=1)
-    source_urls: list[str] = Field(min_length=1)
+    # Source URLs are stamped from collected articles after extraction; the model
+    # is not trusted to supply provenance. The field stays optional so a model
+    # omitting it does not invalidate an otherwise correct story.
+    source_urls: list[str] = Field(default_factory=list)
     verification_status: VerificationStatus = VerificationStatus.UNVERIFIED
     confidence: float = Field(default=0.0, ge=0.0, le=1.0)
     needs_review: bool = True
@@ -56,8 +78,6 @@ class ExtractedStoryBase(BaseModel):
             url = validate_http_url(url)
             if url not in cleaned:
                 cleaned.append(url)
-        if not cleaned:
-            raise ValueError("at least one source URL is required")
         return cleaned
 
 
@@ -73,7 +93,7 @@ class FundraisingStory(ExtractedStoryBase):
     def _blank_to_none(cls, value):
         if isinstance(value, str) and not value.strip():
             return None
-        return value
+        return _null_if_unknown(value)
 
     @field_validator("investors")
     @classmethod
@@ -97,7 +117,7 @@ class TalentLeadershipStory(ExtractedStoryBase):
     def _blank_to_none(cls, value):
         if isinstance(value, str) and not value.strip():
             return None
-        return value
+        return _null_if_unknown(value)
 
 
 class StartupsHiringStory(ExtractedStoryBase):
@@ -112,7 +132,7 @@ class StartupsHiringStory(ExtractedStoryBase):
     def _blank_to_none(cls, value):
         if isinstance(value, str) and not value.strip():
             return None
-        return value
+        return _null_if_unknown(value)
 
     @field_validator("notable_roles")
     @classmethod

@@ -9,7 +9,7 @@ from app.intelligence.verifier import (
     phrase_coverage,
     round_key,
 )
-from app.models.extraction import StartupsHiringStory, TalentLeadershipStory
+from app.models.extraction import FundraisingStory, StartupsHiringStory, TalentLeadershipStory
 from app.models.story import StoryCluster
 from app.models.verification import ClaimType, VerificationStatus
 from tests.conftest import (
@@ -150,6 +150,27 @@ def test_employment_stage_mismatch_is_not_verified():
 
 def test_amount_parsing_handles_formats():
     assert amount_values("raised $12 million and $1.5B") == {12_000_000, 1_500_000_000}
+    assert amount_values("raised €5M and £2 million") == {5_000_000, 2_000_000}
     assert round_key("Series B round") == "series b"
     assert phrase_coverage("Mira Chen is the CTO", "Mira Chen") == 1.0
     assert article_funding_amounts("The company raised $12 million in Series A.") == {12_000_000}
+
+
+def test_sentence_punctuation_and_entity_aliases_do_not_break_matching():
+    assert phrase_coverage("led by Norwest and VanEck.", "VanEck") == 1.0
+    assert phrase_coverage("Backed by Y Combinator.", "YC") == 1.0
+    assert phrase_coverage("a16z led the round.", "Andreessen Horowitz") == 1.0
+
+
+def test_unknown_placeholders_are_normalized_to_absent_facts():
+    story = FundraisingStory(
+        category="fundraising",
+        headline="NovaAI raises funding",
+        summary="NovaAI raised funding.",
+        source_urls=[NOVA_TC_URL],
+        company="NovaAI",
+        round="Unknown",
+        amount="N/A",
+    )
+    assert story.round is None
+    assert story.amount is None

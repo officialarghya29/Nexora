@@ -18,6 +18,7 @@ EVAL = ROOT / "evaluation" / "report.json"
 # Runs captured on 2026-12-10 (fixture pipeline, live ingestion with mock LLM).
 FIXTURE_RUN = {"fetched": 6, "clusters": 5, "published": 3, "duplicates": 1}
 LIVE_RUN = {"fetched": 28, "clusters": 28, "published": 0, "duplicates": 0}
+LIVE_LLM_RUN = {"fetched": 28, "clusters": 28, "published": 16, "duplicates": 0}
 
 BG = "#070b16"
 PANEL = "#0d1426"
@@ -96,10 +97,11 @@ def quality_chart(metrics: dict) -> str:
 
 
 def funnel_chart() -> str:
-    svg = _shell(1200, 430, "SIGNAL FUNNEL", "Captured runs · fixture pipeline vs live ingestion with mock LLM")
+    svg = _shell(1200, 585, "SIGNAL FUNNEL", "Captured runs · fixture pipeline · live ingestion with mock LLM · live OpenRouter model")
     rows = [
         ("FIXTURE PIPELINE", FIXTURE_RUN, 130, CYAN),
-        ("LIVE INGESTION (3 SOURCES)", LIVE_RUN, 285, VIOLET),
+        ("LIVE INGESTION (MOCK LLM)", LIVE_RUN, 285, VIOLET),
+        ("LIVE MODEL · OPENROUTER GPT-4O-MINI", LIVE_LLM_RUN, 440, MAGENTA),
     ]
     for label, data, y, color in rows:
         svg += f"""
@@ -124,8 +126,8 @@ def funnel_chart() -> str:
       font-size="12">{stage}</text>
 """
     svg += f"""
-<text x="44" y="404" fill="{MUTED}" font-family="Inter,Segoe UI,system-ui,sans-serif" font-size="12">
-  Live run used the mock provider by design, so 0 stories were published: ingestion was real, extraction refused to invent news.
+<text x="44" y="558" fill="{MUTED}" font-family="Inter,Segoe UI,system-ui,sans-serif" font-size="12">
+  Live model run: 28 extraction requests, 0 failures, 16 verified stories. Mock runs prove the plumbing without inventing content.
 </text>
 </svg>"""
     return svg

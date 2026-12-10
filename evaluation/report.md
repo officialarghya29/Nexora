@@ -1,8 +1,8 @@
 # Nexora Evaluation Report
 
-Generated: 2026-12-10T09:11:59.077699+00:00
+Generated: 2026-12-10T09:52:10.137239+00:00
 
-This report is produced by `PYTHONPATH=. python scripts/evaluate.py`. The dataset is
+This report is produced by `python scripts/evaluate.py`. The dataset is
 synthetic, hand-labeled and small. It measures pipeline behavior and serves as a
 regression benchmark; it is **not** a real-world model-quality benchmark.
 
