@@ -9,12 +9,14 @@ from app.intelligence.verifier import (
     phrase_coverage,
     round_key,
 )
-from app.models.extraction import TalentLeadershipStory
+from app.models.extraction import StartupsHiringStory, TalentLeadershipStory
 from app.models.story import StoryCluster
 from app.models.verification import ClaimType, VerificationStatus
 from tests.conftest import (
     HELIO_TEXT,
     HELIO_URL,
+    LATTICE_TEXT,
+    LATTICE_URL,
     NOVA_TC_URL,
     NOVA_TEXT,
     make_article,
@@ -123,6 +125,26 @@ def test_cited_url_not_in_cluster_is_marked_invalid():
     )
     report = engine.verify(story, make_cluster(make_article()))
     assert report.source_urls_valid is False
+    assert report.needs_review is True
+
+
+def test_employment_stage_mismatch_is_not_verified():
+    story = StartupsHiringStory(
+        category="startups_hiring",
+        headline="Lattice Labs is hiring engineers",
+        summary="Lattice Labs is hiring 25 engineers.",
+        source_urls=[LATTICE_URL],
+        company="Lattice Labs",
+        stage="Series C",
+        notable_roles=["platform engineer"],
+    )
+    report = engine.verify(
+        story, make_cluster(make_article(url=LATTICE_URL, title="Lattice", text=LATTICE_TEXT))
+    )
+    stage_claim = next(
+        claim for claim in report.claims if claim.claim_type is ClaimType.EMPLOYMENT_STAGE
+    )
+    assert stage_claim.verification_status is VerificationStatus.UNVERIFIED
     assert report.needs_review is True
 
 

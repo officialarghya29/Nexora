@@ -333,10 +333,15 @@ class VerificationEngine:
                 )
                 return 1.0, sentence.strip()[:280] if sentence else None
             return 0.0, None
-        if check.claim_type is ClaimType.FUNDING_ROUND:
+        if check.claim_type in {ClaimType.FUNDING_ROUND, ClaimType.EMPLOYMENT_STAGE}:
             wanted = round_key(check.value)
-            if wanted and re.search(rf"\b{re.escape(wanted)}\b", text.lower()):
-                return 1.0, evidence_sentence(text, check.value)
+            if wanted:
+                if re.search(rf"\b{re.escape(wanted)}\b", text.lower()):
+                    return 1.0, evidence_sentence(text, check.value)
+                # "Series C" must not match "Series B" just because the word
+                # "series" is present.
+                if wanted.startswith("series "):
+                    return 0.0, None
         coverage = phrase_coverage(text, check.value)
         evidence = evidence_sentence(text, check.value)
         return coverage, evidence

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="270" viewBox="0 0 1200 270" role="img" aria-label="TEST SUITE">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#070b16"/><stop offset="1" stop-color="#111a30"/>
+  </linearGradient>
+  <linearGradient id="cyanViolet" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/>
+  </linearGradient>
+  <linearGradient id="magenta" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#f472b6"/><stop offset="1" stop-color="#22d3ee"/>
+  </linearGradient>
+  <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+    <path d="M36 0H0V36" fill="none" stroke="#1b2740" stroke-width="1"/>
+  </pattern>
+</defs>
+<rect width="1200" height="270" fill="url(#bg)"/>
+<rect width="1200" height="270" fill="url(#grid)" opacity="0.55"/>
+<text x="44" y="58" fill="#e2e8f0" font-family="Inter,Segoe UI,system-ui,sans-serif" font-size="25" font-weight="700">TEST SUITE</text>
+<text x="44" y="85" fill="#8ea0bd" font-family="Inter,Segoe UI,system-ui,sans-serif" font-size="13">123 tests · isolated databases · mocked HTTP · mocked LLM</text>
+
+<rect x="44" y="112" width="520" height="120" rx="20" fill="#0d1426" stroke="#1e2c49"/>
+<text x="86" y="166" fill="#e2e8f0" font-family="Inter,Segoe UI,system-ui,sans-serif" font-size="28" font-weight="700">106</text>
+<text x="86" y="192" fill="#8ea0bd" font-family="Inter,Segoe UI,system-ui,sans-serif" font-size="13">unit tests</text>
+<rect x="200" y="112" width="520" height="120" rx="20" fill="#0d1426" stroke="#1e2c49"/>
+<text x="242" y="166" fill="#e2e8f0" font-family="Inter,Segoe UI,system-ui,sans-serif" font-size="28" font-weight="700">17</text>
+<text x="242" y="192" fill="#8ea0bd" font-family="Inter,Segoe UI,system-ui,sans-serif" font-size="13">integration tests</text>
+<rect x="700" y="126" width="456" height="92" rx="46" fill="none" stroke="#1b2740" stroke-width="14"/>
+<rect x="700" y="126" width="393.0" height="92" rx="46" fill="none" stroke="url(#cyanViolet)" stroke-width="14" filter="url(#glow)"/>
+<text x="928" y="184" text-anchor="middle" fill="#e2e8f0" font-family="Inter,Segoe UI,system-ui,sans-serif" font-size="30" font-weight="700">123 passed</text>
+<text x="44" y="252" fill="#8ea0bd" font-family="Inter,Segoe UI,system-ui,sans-serif" font-size="12">No credentials required · deterministic fixtures · passes in a fresh virtualenv · same app ships in the Docker image</text>
+</svg>

@@ -47,6 +47,7 @@ class Settings(BaseSettings):
     llm_model: str = "gpt-4o-mini"
     llm_timeout_seconds: float = Field(default=90.0, gt=0)
     llm_max_retries: int = Field(default=2, ge=0, le=5)
+    llm_concurrency: int = Field(default=3, ge=1, le=10)
     llm_temperature: float = Field(default=0.0, ge=0, le=2)
     llm_max_input_chars: int = Field(default=12000, ge=500)
     # Optional pricing, used only for honest cost estimates when configured.

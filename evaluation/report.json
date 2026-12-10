@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-12-10T09:11:59.077699+00:00",
+  "clustering": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "true_positives": 5,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "true_negatives": 50
+  },
+  "clustering_errors": [],
+  "verification": {
+    "accuracy": 1.0,
+    "passed": 10,
+    "total": 10
+  },
+  "extraction": {
+    "conformance": 1.0,
+    "passed": 5,
+    "total": 5
+  }
+}

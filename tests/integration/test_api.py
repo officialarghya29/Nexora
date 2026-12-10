@@ -38,6 +38,8 @@ def test_generate_then_latest(settings):
 
         generated = client.post("/editions/generate")
         assert generated.status_code == 201
+        assert generated.headers["x-request-id"]
+        assert float(generated.headers["x-process-time-ms"]) >= 0
         body = generated.json()
         assert body["status"] == "completed"
         assert body["edition_id"]
@@ -61,6 +63,14 @@ def test_generate_then_latest(settings):
 
         health_after = client.get("/health")
         assert health_after.json()["editions_stored"] == 1
+
+        metrics = client.get("/metrics")
+        assert metrics.status_code == 200
+        text = metrics.text
+        assert "nexora_editions_stored 1" in text
+        assert "nexora_articles_published_total" in text
+        assert "nexora_http_requests_total" in text
+        assert "nexora_llm_requests_total" in text
 
 
 @respx.mock

@@ -1,8 +1,8 @@
 # Technology & Startup Intelligence
 
 **Edition date:** 2026-12-10  
-**Generated:** 2026-12-10 07:59 UTC  
-**Edition ID:** `9966c41fc7a147da914a34d003ace681`  
+**Generated:** 2026-12-10 09:10 UTC  
+**Edition ID:** `8c18dd2358bd4302ada152cbe194f78c`  
 **Coverage:** 3 stories · 2 sources · 1 duplicate article(s) merged
 
 ---
@@ -24,7 +24,7 @@ NovaAI raised $12 million in Series A funding led by Vertex Ventures, with parti
 
 **Sources:** [techcrunch.com](https://techcrunch.com/2026/12/08/novaai-raises-12m-series-a/?utm_source=rss&utm_medium=feed); [venturebeat.com](https://venturebeat.com/business/novaai-series-a/?utm_campaign=vb-daily&fbclid=tracking123)
 
-*Verification: verified · confidence 1.00 · rank 0.828*
+*Verification: verified · confidence 1.00 · rank 0.826*
 
 ## Talent & Leadership Moves
 
@@ -38,7 +38,7 @@ Mira Chen joined Helio Robotics as chief technology officer after leading the ro
 
 **Sources:** [techcrunch.com](https://techcrunch.com/2026/12/09/helio-robotics-appoints-mira-chen-cto/)
 
-*Verification: verified · confidence 1.00 · rank 0.802*
+*Verification: verified · confidence 1.00 · rank 0.800*
 
 ## Startups Hiring
 
@@ -53,7 +53,7 @@ Lattice Labs is hiring 25 engineers across platform, infrastructure and machine 
 
 **Sources:** [techcrunch.com](https://techcrunch.com/2026/12/09/lattice-labs-hiring-25-engineers/)
 
-*Verification: verified · confidence 1.00 · rank 0.792*
+*Verification: verified · confidence 1.00 · rank 0.790*
 
 
 ---

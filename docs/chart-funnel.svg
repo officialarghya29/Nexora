@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" role="img" aria-label="SIGNAL FUNNEL">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#070b16"/><stop offset="1" stop-color="#111a30"/>
+  </linearGradient>
+  <linearGradient id="cyanViolet" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/>
+  </linearGradient>
+  <linearGradient id="magenta" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#f472b6"/><stop offset="1" stop-color="#22d3ee"/>
+  </linearGradient>
+  <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+    <path d="M36 0H0V36" fill="none" stroke="#1b2740" stroke-width="1"/>
+  </pattern>
+</defs>
+<rect width="1200" height="430" fill="url(#bg)"/>
+<rect width="1200" height="430" fill="url(#grid)" opacity="0.55"/>
+<text x="44" y="58" fill="#e2e8f0" font-family="Inter,Segoe UI,system-ui,sans-serif" font-size="25" font-weight="700">SIGNAL FUNNEL</text>
+<text x="44" y="85" fill="#8ea0bd" font-family="Inter,Segoe UI,system-ui,sans-serif" font-size="13">Captured runs · fixture pipeline vs live ingestion with mock LLM</text>
+
+<text x="44" y="116" fill="#8ea0bd" font-family="Inter,Segoe UI,system-ui,sans-serif"
+      font-size="12" font-weight="700" letter-spacing="1.6">FIXTURE PIPELINE</text>
+
+<rect x="44" y="130" width="320" height="54" rx="14" fill="#101a2e" stroke="#1e2c49"/>
+<rect x="44" y="130" width="320" height="54" rx="14" fill="#22d3ee" opacity="0.24" stroke="#22d3ee" stroke-opacity="0.65"/>
+<text x="62" y="164" fill="#e2e8f0" font-family="Inter,Segoe UI,system-ui,sans-serif"
+      font-size="22" font-weight="700">6</text>
+<text x="62" y="202" fill="#8ea0bd" font-family="Inter,Segoe UI,system-ui,sans-serif"
+      font-size="12">Collected</text>
+
+<rect x="416" y="130" width="320" height="54" rx="14" fill="#101a2e" stroke="#1e2c49"/>
+<rect x="416" y="130" width="266" height="54" rx="14" fill="#22d3ee" opacity="0.42" stroke="#22d3ee" stroke-opacity="0.65"/>
+<text x="434" y="164" fill="#e2e8f0" font-family="Inter,Segoe UI,system-ui,sans-serif"
+      font-size="22" font-weight="700">5</text>
+<text x="434" y="202" fill="#8ea0bd" font-family="Inter,Segoe UI,system-ui,sans-serif"
+      font-size="12">Unique clusters</text>
+
+<rect x="788" y="130" width="320" height="54" rx="14" fill="#101a2e" stroke="#1e2c49"/>
+<rect x="788" y="130" width="160" height="54" rx="14" fill="#22d3ee" opacity="0.6" stroke="#22d3ee" stroke-opacity="0.65"/>
+<text x="806" y="164" fill="#e2e8f0" font-family="Inter,Segoe UI,system-ui,sans-serif"
+      font-size="22" font-weight="700">3</text>
+<text x="806" y="202" fill="#8ea0bd" font-family="Inter,Segoe UI,system-ui,sans-serif"
+      font-size="12">Published</text>
+
+<text x="44" y="271" fill="#8ea0bd" font-family="Inter,Segoe UI,system-ui,sans-serif"
+      font-size="12" font-weight="700" letter-spacing="1.6">LIVE INGESTION (3 SOURCES)</text>
+
+<rect x="44" y="285" width="320" height="54" rx="14" fill="#101a2e" stroke="#1e2c49"/>
+<rect x="44" y="285" width="320" height="54" rx="14" fill="#a78bfa" opacity="0.24" stroke="#a78bfa" stroke-opacity="0.65"/>
+<text x="62" y="319" fill="#e2e8f0" font-family="Inter,Segoe UI,system-ui,sans-serif"
+      font-size="22" font-weight="700">28</text>
+<text x="62" y="357" fill="#8ea0bd" font-family="Inter,Segoe UI,system-ui,sans-serif"
+      font-size="12">Collected</text>
+
+<rect x="416" y="285" width="320" height="54" rx="14" fill="#101a2e" stroke="#1e2c49"/>
+<rect x="416" y="285" width="320" height="54" rx="14" fill="#a78bfa" opacity="0.42" stroke="#a78bfa" stroke-opacity="0.65"/>
+<text x="434" y="319" fill="#e2e8f0" font-family="Inter,Segoe UI,system-ui,sans-serif"
+      font-size="22" font-weight="700">28</text>
+<text x="434" y="357" fill="#8ea0bd" font-family="Inter,Segoe UI,system-ui,sans-serif"
+      font-size="12">Unique clusters</text>
+
+<rect x="788" y="285" width="320" height="54" rx="14" fill="#101a2e" stroke="#1e2c49"/>
+<rect x="788" y="285" width="8" height="54" rx="14" fill="#a78bfa" opacity="0.6" stroke="#a78bfa" stroke-opacity="0.65"/>
+<text x="806" y="319" fill="#e2e8f0" font-family="Inter,Segoe UI,system-ui,sans-serif"
+      font-size="22" font-weight="700">0</text>
+<text x="806" y="357" fill="#8ea0bd" font-family="Inter,Segoe UI,system-ui,sans-serif"
+      font-size="12">Published</text>
+
+<text x="44" y="404" fill="#8ea0bd" font-family="Inter,Segoe UI,system-ui,sans-serif" font-size="12">
+  Live run used the mock provider by design, so 0 stories were published: ingestion was real, extraction refused to invent news.
+</text>
+</svg>

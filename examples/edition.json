@@ -1,7 +1,7 @@
 {
-  "edition_id": "9966c41fc7a147da914a34d003ace681",
+  "edition_id": "8c18dd2358bd4302ada152cbe194f78c",
   "title": "Technology & Startup Intelligence — 2026-12-10",
-  "generated_at": "2026-12-10T07:59:49.932652+00:00",
+  "generated_at": "2026-12-10T09:10:36.803280+00:00",
   "publication_date": "2026-12-10",
   "introduction": "This edition covers 3 verified developments (1 fundraising, 1 talent & leadership moves, 1 startups hiring) drawn from 6 collected articles after merging 1 duplicate(s). Leading items: NovaAI raises $12M Series A to expand its enterprise AI platform · Helio Robotics appoints Mira Chen as chief technology officer · Lattice Labs is hiring 25 engineers for its developer platform.",
   "closing": "Automated grounding confirmed 3 of 3 extracted stories end to end. Every published item links to the original reporting it was derived from; claims that could not be matched to source text remain explicitly marked for review rather than being presented as confirmed facts.",
@@ -35,15 +35,15 @@
         "review_reason": null,
         "amount_unverified": false,
         "ranking": {
-          "score": 0.8283,
+          "score": 0.8263,
           "breakdown": {
-            "recency": 0.652,
+            "recency": 0.644,
             "relevance": 1.0,
             "signal": 0.91,
             "corroboration": 0.65,
             "completeness": 0.903
           },
-          "explanation": "score=0.828 from recency=0.65×0.25, relevance=1.00×0.25, signal=0.91×0.25, corroboration=0.65×0.15, completeness=0.90×0.10; verification=verified (×1.00)"
+          "explanation": "score=0.826 from recency=0.64×0.25, relevance=1.00×0.25, signal=0.91×0.25, corroboration=0.65×0.15, completeness=0.90×0.10; verification=verified (×1.00)"
         },
         "claims": [
           {
@@ -55,7 +55,7 @@
             "confidence": 1.0,
             "review_reason": null,
             "corroborating_sources": 2,
-            "checked_at": "2026-12-10T07:59:49.932127Z"
+            "checked_at": "2026-12-10T09:10:36.801698Z"
           },
           {
             "claim": "Funding round: Series A",
@@ -66,7 +66,7 @@
             "confidence": 1.0,
             "review_reason": null,
             "corroborating_sources": 2,
-            "checked_at": "2026-12-10T07:59:49.932127Z"
+            "checked_at": "2026-12-10T09:10:36.801698Z"
           },
           {
             "claim": "Funding amount: $12M",
@@ -77,7 +77,7 @@
             "confidence": 1.0,
             "review_reason": null,
             "corroborating_sources": 2,
-            "checked_at": "2026-12-10T07:59:49.932127Z"
+            "checked_at": "2026-12-10T09:10:36.801698Z"
           },
           {
             "claim": "Investor: Vertex Ventures",
@@ -88,7 +88,7 @@
             "confidence": 1.0,
             "review_reason": null,
             "corroborating_sources": 2,
-            "checked_at": "2026-12-10T07:59:49.932127Z"
+            "checked_at": "2026-12-10T09:10:36.801698Z"
           },
           {
             "claim": "Investor: BrightPath Capital",
@@ -99,7 +99,7 @@
             "confidence": 1.0,
             "review_reason": null,
             "corroborating_sources": 1,
-            "checked_at": "2026-12-10T07:59:49.932127Z"
+            "checked_at": "2026-12-10T09:10:36.801698Z"
           }
         ],
         "published_at": "2026-12-08T11:30:00+00:00"
@@ -128,15 +128,15 @@
         "review_reason": null,
         "amount_unverified": false,
         "ranking": {
-          "score": 0.8024,
+          "score": 0.7999,
           "breakdown": {
-            "recency": 0.843,
+            "recency": 0.833,
             "relevance": 1.0,
             "signal": 0.843,
             "corroboration": 0.3,
             "completeness": 0.859
           },
-          "explanation": "score=0.802 from recency=0.84×0.25, relevance=1.00×0.25, signal=0.84×0.25, corroboration=0.30×0.15, completeness=0.86×0.10; verification=verified (×1.00)"
+          "explanation": "score=0.800 from recency=0.83×0.25, relevance=1.00×0.25, signal=0.84×0.25, corroboration=0.30×0.15, completeness=0.86×0.10; verification=verified (×1.00)"
         },
         "claims": [
           {
@@ -148,7 +148,7 @@
             "confidence": 1.0,
             "review_reason": null,
             "corroborating_sources": 1,
-            "checked_at": "2026-12-10T07:59:49.931669Z"
+            "checked_at": "2026-12-10T09:10:36.800011Z"
           },
           {
             "claim": "Previous role: vice president of engineering at Northstar Systems",
@@ -159,7 +159,7 @@
             "confidence": 1.0,
             "review_reason": null,
             "corroborating_sources": 1,
-            "checked_at": "2026-12-10T07:59:49.931669Z"
+            "checked_at": "2026-12-10T09:10:36.800011Z"
           },
           {
             "claim": "New role: chief technology officer",
@@ -170,7 +170,7 @@
             "confidence": 1.0,
             "review_reason": null,
             "corroborating_sources": 0,
-            "checked_at": "2026-12-10T07:59:49.931669Z"
+            "checked_at": "2026-12-10T09:10:36.800011Z"
           }
         ],
         "published_at": "2026-12-09T14:15:00+00:00"
@@ -204,15 +204,15 @@
         "review_reason": null,
         "amount_unverified": false,
         "ranking": {
-          "score": 0.792,
+          "score": 0.7897,
           "breakdown": {
-            "recency": 0.822,
+            "recency": 0.813,
             "relevance": 1.0,
             "signal": 0.82,
             "corroboration": 0.3,
             "completeness": 0.865
           },
-          "explanation": "score=0.792 from recency=0.82×0.25, relevance=1.00×0.25, signal=0.82×0.25, corroboration=0.30×0.15, completeness=0.86×0.10; verification=verified (×1.00)"
+          "explanation": "score=0.790 from recency=0.81×0.25, relevance=1.00×0.25, signal=0.82×0.25, corroboration=0.30×0.15, completeness=0.86×0.10; verification=verified (×1.00)"
         },
         "claims": [
           {
@@ -224,7 +224,7 @@
             "confidence": 1.0,
             "review_reason": null,
             "corroborating_sources": 1,
-            "checked_at": "2026-12-10T07:59:49.931892Z"
+            "checked_at": "2026-12-10T09:10:36.800771Z"
           },
           {
             "claim": "Company stage: Series B",
@@ -235,7 +235,7 @@
             "confidence": 1.0,
             "review_reason": null,
             "corroborating_sources": 1,
-            "checked_at": "2026-12-10T07:59:49.931892Z"
+            "checked_at": "2026-12-10T09:10:36.800771Z"
           },
           {
             "claim": "Hiring role: platform engineer",
@@ -246,7 +246,7 @@
             "confidence": 1.0,
             "review_reason": null,
             "corroborating_sources": 1,
-            "checked_at": "2026-12-10T07:59:49.931892Z"
+            "checked_at": "2026-12-10T09:10:36.800771Z"
           },
           {
             "claim": "Hiring role: infrastructure engineer",
@@ -257,7 +257,7 @@
             "confidence": 1.0,
             "review_reason": null,
             "corroborating_sources": 1,
-            "checked_at": "2026-12-10T07:59:49.931892Z"
+            "checked_at": "2026-12-10T09:10:36.800771Z"
           },
           {
             "claim": "Hiring role: machine learning engineer",
@@ -268,7 +268,7 @@
             "confidence": 1.0,
             "review_reason": null,
             "corroborating_sources": 1,
-            "checked_at": "2026-12-10T07:59:49.931892Z"
+            "checked_at": "2026-12-10T09:10:36.800771Z"
           }
         ],
         "published_at": "2026-12-09T11:40:00+00:00"
@@ -293,7 +293,7 @@
     "stories_flagged_for_review": 0,
     "stories_filtered": 0,
     "items_published": 3,
-    "duration_seconds": 0.019,
+    "duration_seconds": 0.042,
     "llm_tokens_input": null,
     "llm_tokens_output": null,
     "llm_tokens_total": null,

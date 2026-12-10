@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-label="QUALITY GATES">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#070b16"/><stop offset="1" stop-color="#111a30"/>
+  </linearGradient>
+  <linearGradient id="cyanViolet" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/>
+  </linearGradient>
+  <linearGradient id="magenta" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#f472b6"/><stop offset="1" stop-color="#22d3ee"/>
+  </linearGradient>
+  <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+    <path d="M36 0H0V36" fill="none" stroke="#1b2740" stroke-width="1"/>
+  </pattern>
+</defs>
+<rect width="1200" height="400" fill="url(#bg)"/>
+<rect width="1200" height="400" fill="url(#grid)" opacity="0.55"/>
+<text x="44" y="58" fill="#e2e8f0" font-family="Inter,Segoe UI,system-ui,sans-serif" font-size="25" font-weight="700">QUALITY GATES</text>
+<text x="44" y="85" fill="#8ea0bd" font-family="Inter,Segoe UI,system-ui,sans-serif" font-size="13">Deterministic benchmark · measured 2026-12-10 · evaluation/report.json</text>
+
+<rect x="48" y="122" width="292" height="216" rx="22" fill="#0d1426" stroke="#1e2c49"/>
+<circle cx="194" cy="212" r="62" fill="none" stroke="#1b2740" stroke-width="14"/>
+<circle cx="194" cy="212" r="62" fill="none" stroke="#22d3ee" stroke-width="14"
+        stroke-linecap="round" stroke-dasharray="389.6 389.6"
+        transform="rotate(-90 194 212)" filter="url(#glow)"/>
+<text x="194" y="222" text-anchor="middle" fill="#e2e8f0"
+      font-family="Inter,Segoe UI,system-ui,sans-serif" font-size="34" font-weight="700">100%</text>
+<text x="194" y="300" text-anchor="middle" fill="#e2e8f0"
+      font-family="Inter,Segoe UI,system-ui,sans-serif" font-size="15" font-weight="600">Clustering F1</text>
+<text x="194" y="322" text-anchor="middle" fill="#8ea0bd"
+      font-family="Inter,Segoe UI,system-ui,sans-serif" font-size="11">5 TP · 0 FP</text>
+
+<rect x="403" y="122" width="292" height="216" rx="22" fill="#0d1426" stroke="#1e2c49"/>
+<circle cx="549" cy="212" r="62" fill="none" stroke="#1b2740" stroke-width="14"/>
+<circle cx="549" cy="212" r="62" fill="none" stroke="#a78bfa" stroke-width="14"
+        stroke-linecap="round" stroke-dasharray="389.6 389.6"
+        transform="rotate(-90 549 212)" filter="url(#glow)"/>
+<text x="549" y="222" text-anchor="middle" fill="#e2e8f0"
+      font-family="Inter,Segoe UI,system-ui,sans-serif" font-size="34" font-weight="700">100%</text>
+<text x="549" y="300" text-anchor="middle" fill="#e2e8f0"
+      font-family="Inter,Segoe UI,system-ui,sans-serif" font-size="15" font-weight="600">Verification</text>
+<text x="549" y="322" text-anchor="middle" fill="#8ea0bd"
+      font-family="Inter,Segoe UI,system-ui,sans-serif" font-size="11">10/10 labeled cases</text>
+
+<rect x="758" y="122" width="292" height="216" rx="22" fill="#0d1426" stroke="#1e2c49"/>
+<circle cx="904" cy="212" r="62" fill="none" stroke="#1b2740" stroke-width="14"/>
+<circle cx="904" cy="212" r="62" fill="none" stroke="#f472b6" stroke-width="14"
+        stroke-linecap="round" stroke-dasharray="389.6 389.6"
+        transform="rotate(-90 904 212)" filter="url(#glow)"/>
+<text x="904" y="222" text-anchor="middle" fill="#e2e8f0"
+      font-family="Inter,Segoe UI,system-ui,sans-serif" font-size="34" font-weight="700">100%</text>
+<text x="904" y="300" text-anchor="middle" fill="#e2e8f0"
+      font-family="Inter,Segoe UI,system-ui,sans-serif" font-size="15" font-weight="600">Extraction</text>
+<text x="904" y="322" text-anchor="middle" fill="#8ea0bd"
+      font-family="Inter,Segoe UI,system-ui,sans-serif" font-size="11">5/5 contract cases</text>
+</svg>

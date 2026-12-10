@@ -11,15 +11,18 @@ from __future__ import annotations
 import asyncio
 import json
 import shutil
+import sys
 import tempfile
 from pathlib import Path
 
-from app.core.config import BASE_DIR, Settings
-from app.database.repository import EditionRepository
-from app.ingestion.base import SourceConfig
-from app.ingestion.rss_connector import RSSConnector
-from app.intelligence.llm_provider import MockLLMProvider
-from app.pipeline.orchestrator import NewsPipeline
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from app.core.config import BASE_DIR, Settings  # noqa: E402
+from app.database.repository import EditionRepository  # noqa: E402
+from app.ingestion.base import SourceConfig  # noqa: E402
+from app.ingestion.rss_connector import RSSConnector  # noqa: E402
+from app.intelligence.llm_provider import MockLLMProvider  # noqa: E402
+from app.pipeline.orchestrator import NewsPipeline  # noqa: E402
 
 FIXTURES = BASE_DIR / "tests" / "fixtures"
 EXAMPLES = BASE_DIR / "examples"

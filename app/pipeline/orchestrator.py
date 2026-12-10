@@ -12,6 +12,7 @@ from pathlib import Path
 from app.core.config import Settings
 from app.core.exceptions import PipelineError, PersistenceError
 from app.core.logging import get_logger, log_event
+from app.core.metrics import METRICS
 from app.database.repository import EditionRepository
 from app.digest.publisher import DigestPublisher
 from app.ingestion.base import SourceConfig
@@ -96,7 +97,13 @@ class NewsPipeline:
 
     async def run(self, *, articles_override: list | None = None) -> PipelineRunSummary:
         async with self._lock:
-            return await self._run(articles_override)
+            try:
+                summary = await self._run(articles_override)
+            except Exception:
+                METRICS.record_pipeline_failure()
+                raise
+            METRICS.record_pipeline(summary)
+            return summary
 
     async def _run(self, articles_override: list | None) -> PipelineRunSummary:
         started = time.perf_counter()
@@ -154,12 +161,19 @@ class NewsPipeline:
 
         # --- Stage 10-12: structured extraction --------------------------
         engine = ExtractionEngine(self.provider, self.settings)
-        outcomes = []
-        for cluster in clusters:
-            outcome = await engine.extract(cluster)
-            outcomes.append(outcome)
+        semaphore = asyncio.Semaphore(self.settings.llm_concurrency)
+
+        async def extract_one(cluster: StoryCluster):
+            async with semaphore:
+                return await engine.extract(cluster)
+
+        outcomes = list(await asyncio.gather(*(extract_one(cluster) for cluster in clusters)))
+        for outcome in outcomes:
             if outcome.error:
-                message = f"extraction failed for cluster {cluster.cluster_id}: {outcome.error}"
+                message = (
+                    f"extraction failed for cluster {outcome.cluster.cluster_id}: "
+                    f"{outcome.error}"
+                )
                 statistics.stage_failures.append(message)
                 warnings.append(message)
 
