@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 from datetime import datetime, timezone
 from typing import Any
+from urllib.parse import urljoin
 
 import feedparser
 
@@ -97,6 +98,8 @@ class RSSConnector(BaseConnector):
                     raise ParseError("entry has no title")
                 if not link:
                     raise ParseError("entry has no link")
+                # Some feeds publish relative links; resolve them against the feed.
+                link = urljoin(self.config.url, link)
 
                 text = strip_html(_entry_html(entry))
                 if not text:

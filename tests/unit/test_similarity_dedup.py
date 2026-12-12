@@ -8,7 +8,7 @@ from app.processing.deduplicator import (
     dedup_statistics,
     event_signature,
 )
-from app.processing.similarity import text_similarity, title_similarity
+from app.processing.similarity import text_similarity, title_similarity, tokenize
 from tests.conftest import (
     HELIO_TEXT,
     HELIO_URL,
@@ -22,6 +22,13 @@ BRIGHTLINE_TEXT = (
     "funding. The round was led by Meridian Growth Partners, with participation from Signal Peak "
     "Ventures. Brightline plans to use the funding to double its sales team and expand into Asia."
 )
+
+
+def test_singularizer_keeps_common_word_forms_together():
+    assert tokenize("raise raises") == ["raise", "raise"]
+    assert tokenize("announce announces") == ["announce", "announce"]
+    assert tokenize("box boxes") == ["box", "box"]
+    assert tokenize("business businesses") == ["business", "business"]
 
 
 def test_title_similarity_scores_identical_and_unrelated_titles():

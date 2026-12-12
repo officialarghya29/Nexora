@@ -11,7 +11,11 @@ from app.intelligence.extractor import (
 )
 from app.intelligence.llm_provider import MockLLMProvider
 from app.intelligence.prompts import SYSTEM_PROMPT, build_extraction_prompt
-from app.models.extraction import FundraisingStory, RelevanceVerdict
+from app.models.extraction import (
+    FundraisingStory,
+    RelevanceVerdict,
+    StartupsHiringStory,
+)
 from tests.conftest import NOVA_TC_URL, make_article, make_cluster
 
 
@@ -35,6 +39,30 @@ def _valid_response(url: str = NOVA_TC_URL) -> dict:
 
 def _cluster():
     return make_cluster(make_article(url=NOVA_TC_URL))
+
+
+def test_placeholder_optional_values_are_normalized_to_none():
+    hiring = StartupsHiringStory(
+        category="startups_hiring",
+        headline="Lattice Labs is hiring engineers",
+        company="Lattice Labs",
+        summary="Lattice Labs is hiring engineers.",
+        stage="N/A",
+        notable_roles=["platform engineer", "Not disclosed", "platform engineer"],
+        apply_or_source_url="Unknown",
+    )
+    assert hiring.stage is None
+    assert hiring.notable_roles == ["platform engineer"]
+    assert hiring.apply_or_source_url is None
+
+    funding = FundraisingStory(
+        category="fundraising",
+        headline="NovaAI raises $12M",
+        company="NovaAI",
+        summary="NovaAI raised $12M.",
+        investors=["Vertex Ventures", "Undisclosed", "n/a"],
+    )
+    assert funding.investors == ["Vertex Ventures"]
 
 
 async def test_valid_structured_response_is_accepted(settings):

@@ -20,12 +20,25 @@ STOPWORDS = frozenset(
 
 
 def _singularize(token: str) -> str:
-    """Small rule-based singularizer so 'engineers' matches 'engineer'."""
+    """Small rule-based singularizer so 'engineers' matches 'engineer'.
+
+    The rules prefer forms that keep common verb/noun pairs together:
+    raises/raise, announces/announce, boxes/box, businesses/business.
+    """
     if len(token) > 4 and token.endswith("ies"):
         return token[:-3] + "y"
-    if len(token) > 5 and token.endswith("es"):
+    if len(token) > 4 and token.endswith("sses"):
+        # businesses -> business, classes -> class
         return token[:-2]
-    if len(token) > 4 and token.endswith("s") and not token.endswith("ss"):
+    if len(token) > 4 and token.endswith(("ches", "shes", "xes", "zes", "oes")):
+        # launches -> launch, boxes -> box, heroes -> hero
+        return token[:-2]
+    if len(token) > 4 and token.endswith("es"):
+        # raises -> raise, announces -> announce, houses -> house
+        if token[:-1].endswith("e"):
+            return token[:-1]
+        return token[:-2]
+    if len(token) > 3 and token.endswith("s") and not token.endswith("ss"):
         return token[:-1]
     return token
 

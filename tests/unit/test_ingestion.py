@@ -51,7 +51,6 @@ async def test_rss_connector_returns_standardized_articles(settings):
 
 
 @respx.mock
-@respx.mock
 async def test_global_max_articles_cap_overrides_source_limit(settings):
     settings = settings.model_copy(update={"max_articles_per_source": 1})
     respx.get(FEED_URL).mock(
@@ -65,6 +64,27 @@ async def test_global_max_articles_cap_overrides_source_limit(settings):
 
     assert result.items_fetched == 1
     assert len(result.articles) == 1
+
+
+@respx.mock
+async def test_rss_relative_link_is_resolved_against_feed_url(settings):
+    feed = """<?xml version="1.0"?><rss version="2.0"><channel><title>Feed</title>
+      <item><title>NovaAI raises $12M Series A</title>
+      <link>/story/novaai</link>
+      <pubDate>Mon, 08 Dec 2026 09:00:00 GMT</pubDate>
+      <description>NovaAI, an enterprise AI startup, has raised $12 million in Series A
+      funding led by Vertex Ventures to expand its platform and hire engineers in Europe.
+      </description></item>
+    </channel></rss>"""
+    respx.get(FEED_URL).mock(return_value=httpx.Response(200, text=feed))
+    http = HttpClient(settings)
+    try:
+        result = await RSSConnector(_rss_config(), http, settings).fetch()
+    finally:
+        await http.aclose()
+
+    assert len(result.articles) == 1
+    assert result.articles[0].url == "https://feeds.example.com/story/novaai"
 
 
 @respx.mock

@@ -54,6 +54,16 @@ def _null_if_unknown(value):
     return value
 
 
+def _clean_list(values: list[str]) -> list[str]:
+    """Drop blank and placeholder strings from a list of model values."""
+    cleaned: list[str] = []
+    for value in values:
+        value = value.strip()
+        if value and value.lower() not in _UNKNOWN_VALUES and value not in cleaned:
+            cleaned.append(value)
+    return cleaned
+
+
 class ExtractedStoryBase(BaseModel):
     """Fields shared by every extracted story."""
 
@@ -98,12 +108,7 @@ class FundraisingStory(ExtractedStoryBase):
     @field_validator("investors")
     @classmethod
     def _clean_investors(cls, value: list[str]) -> list[str]:
-        cleaned: list[str] = []
-        for investor in value:
-            investor = investor.strip()
-            if investor and investor.lower() not in {"n/a", "unknown", "none"} and investor not in cleaned:
-                cleaned.append(investor)
-        return cleaned
+        return _clean_list(value)
 
 
 class TalentLeadershipStory(ExtractedStoryBase):
@@ -137,12 +142,14 @@ class StartupsHiringStory(ExtractedStoryBase):
     @field_validator("notable_roles")
     @classmethod
     def _clean_roles(cls, value: list[str]) -> list[str]:
-        cleaned: list[str] = []
-        for role in value:
-            role = role.strip()
-            if role and role.lower() not in {"n/a", "unknown", "none"} and role not in cleaned:
-                cleaned.append(role)
-        return cleaned
+        return _clean_list(value)
+
+    @field_validator("apply_or_source_url", mode="before")
+    @classmethod
+    def _clean_apply_url(cls, value):
+        if isinstance(value, str) and not value.strip():
+            return None
+        return _null_if_unknown(value)
 
     @field_validator("apply_or_source_url", mode="after")
     @classmethod
