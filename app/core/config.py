@@ -69,6 +69,16 @@ class Settings(BaseSettings):
     weight_corroboration: float = Field(default=0.15, ge=0)
     weight_completeness: float = Field(default=0.10, ge=0)
 
+    @field_validator(
+        "llm_api_key", "llm_input_price_per_1k", "llm_output_price_per_1k", mode="before"
+    )
+    @classmethod
+    def _blank_optional(cls, value: object) -> object:
+        """Treat empty env values as unset, as ``.env.example`` ships them blank."""
+        if isinstance(value, str) and not value.strip():
+            return None
+        return value
+
     @field_validator("llm_provider")
     @classmethod
     def _validate_provider(cls, value: str) -> str:

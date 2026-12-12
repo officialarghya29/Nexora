@@ -15,7 +15,8 @@
   <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-0.166-009688?logo=fastapi&logoColor=white" />
   <img alt="Pydantic" src="https://img.shields.io/badge/Pydantic-v2-E92063" />
   <img alt="SQLite" src="https://img.shields.io/badge/SQLite-persistent-003B57?logo=sqlite&logoColor=white" />
-  <img alt="Tests" src="https://img.shields.io/badge/tests-134%20passed-22c55e" />
+  <img alt="Tests" src="https://img.shields.io/badge/tests-137%20passed-22c55e" />
+  <img alt="CI" src="https://github.com/officialarghya29/Nexora/actions/workflows/ci.yml/badge.svg" />
   <img alt="Benchmark" src="https://img.shields.io/badge/benchmark-100%25-22d3ee" />
   <img alt="Live model" src="https://img.shields.io/badge/live%20model-16%20stories-a78bfa" />
   <img alt="Docker" src="https://img.shields.io/badge/Docker-verified-2496ED?logo=docker&logoColor=white" />
@@ -41,7 +42,7 @@
 <td align="center" width="25%">🛰️<br/><b>3 live sources</b><br/><sub>2 RSS + 1 HTML</sub></td>
 <td align="center" width="25%">🧬<br/><b>5-stage dedup</b><br/><sub>event-level, explainable</sub></td>
 <td align="center" width="25%">🛡️<br/><b>10/10 grounding</b><br/><sub>labeled verification cases</sub></td>
-<td align="center" width="25%">⚡<br/><b>134 tests</b><br/><sub>no API key required</sub></td>
+<td align="center" width="25%">⚡<br/><b>137 tests</b><br/><sub>no API key required</sub></td>
 </tr>
 </table>
 
@@ -81,7 +82,7 @@ Nexora treats the LLM as a **parser with a strict schema**, not an authority:
 | Markdown + JSON | One Edition model, publisher consistency check | Output sync tests |
 | SQLite persistence | Transactional publish, latest-only semantics | Restart tests (local + Docker) |
 | Publishing API | `POST /editions/generate`, `GET /editions/latest` | API tests + live calls |
-| Test suite | Fixtures + mocked HTTP + mocked LLM | 134 passed, zero credentials |
+| Test suite | Fixtures + mocked HTTP + mocked LLM | 137 passed, zero credentials |
 
 <img src="docs/chart-quality.svg" alt="Quality gates: clustering F1 100%, verification 100%, extraction conformance 100%" width="100%" />
 
@@ -395,7 +396,8 @@ docker build -t nexora .
 docker run -p 8000:8000 -e LLM_PROVIDER=mock -v nexora-data:/app/data nexora
 ```
 
-Verified on 2026-12-10 with Docker 29.10.1:
+Verified on 2026-12-10 with Docker 29.10.1 and re-verified on 2026-12-12 with
+Docker 29.10.2:
 
 | Check | Result |
 |---|---|
@@ -502,6 +504,8 @@ ruff check .
 ```
 
 Ruff runs the `E4`, `E7`, `E9`, `F` and `I` rules with a Python 3.11 target.
+GitHub Actions runs `ruff check .` and `pytest` on every push and pull request, with no
+credentials.
 
 | Suite | File | Tests |
 |---|---|---:|
@@ -513,18 +517,19 @@ Ruff runs the `E4`, `E7`, `E9`, `F` and `I` rules with a Python 3.11 target.
 | Unit | `test_verification.py` | 12 |
 | Unit | `test_llm_provider.py` | 8 |
 | Unit | `test_relevance_ranking.py` | 9 |
+| Unit | `test_config.py` | 3 |
 | Unit | `test_digest.py` | 7 |
 | Unit | `test_repository.py` | 4 |
 | Unit | `test_evaluation.py` | 3 |
 | Integration | `test_edge_cases.py` | 12 |
 | Integration | `test_api.py` | 4 |
 | Integration | `test_pipeline.py` | 3 |
-| **Total** | | **134** |
+| **Total** | | **137** |
 
-Latest results: **134 passed** in the primary environment in 4.26 s. One dependency
+Latest results: **137 passed** in the primary environment in 7.21 s. One dependency
 deprecation warning; no test requires a private key or live website.
 
-<img src="docs/chart-tests.svg" alt="134 tests: 115 unit, 19 integration" width="100%" />
+<img src="docs/chart-tests.svg" alt="137 tests: 118 unit, 19 integration" width="100%" />
 
 <details>
 <summary><b>What the tests cover</b></summary>
@@ -670,7 +675,7 @@ Nexora/
 │   └── database/               SQLAlchemy models + repository
 ├── config/sources.json
 ├── evaluation/                 dataset, harness, reports, live run record
-├── tests/                      134 unit + integration tests, RSS/HTML fixtures
+├── tests/                      137 unit + integration tests, RSS/HTML fixtures
 ├── examples/                   reproducible edition.md / edition.json
 ├── scripts/                    examples, evaluation, chart generation
 ├── docs/                       hero art, charts, genuine Swagger screenshot
@@ -691,8 +696,6 @@ Nexora/
   bypassed. Selectors live in configuration.
 - **The benchmark is synthetic and small.** 100% means "pipeline contract is correct on 11
   articles", not "state-of-the-art news clustering".
-- **Verification is lexical.** Heavy paraphrase can be conservatively flagged; that is a
-  deliberate bias toward review over false confidence.
 - **SQLite is single-writer.** Correct for this scope; Postgres is the next step for scale.
 - **Metrics are process-local** and reset on restart. Uvicorn runs one worker by default.
 - **Out of scope:** authentication, multi-tenancy, queues, React frontend, vector databases,
@@ -710,7 +713,7 @@ Nexora/
 ## Demo checklist
 
 1. Show the hero, architecture and real quality charts.
-2. `pytest` → 134 passing, no keys.
+2. `pytest` → 137 passing, no keys.
 3. Start the API, open Swagger, trigger generation.
 4. Explain per-source ingestion stats and failure isolation.
 5. Show dedup evidence in the run summary.
@@ -720,7 +723,7 @@ Nexora/
 9. Restart the API/container and show the same latest edition.
 10. Run the evaluation harness and show the measured report.
 11. Open the live-run record: 28 requests, 0 failures, 16 verified stories, cost and latency.
-11. Close with limitations and the roadmap.
+12. Close with limitations and the roadmap.
 
 ---
 
